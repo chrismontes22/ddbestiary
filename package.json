@@ -1,0 +1,23 @@
+{
+  "name": "ddbestiary",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Floor-by-floor FFXIV Deep Dungeon companion, built from Deep Dungeon Compendium data",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "data": "node scripts/build-data.mjs"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "cheerio": "^1.2.0",
+    "sharp": "^0.35.6",
+    "svelte": "^5.60.2",
+    "vite": "^8.4.1"
+  }
+}
