@@ -1,3 +1,12 @@
+# dependencies / build output
+node_modules/
+dist/
+
+# python (scraper)
+.venv/
+__pycache__/
+
+# misc
+.DS_Store
 use.txt
 current/
-.venv/

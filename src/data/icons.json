@@ -1,0 +1,89 @@
+{
+  "aggro": {
+    "sight": "/icons/eye.svg",
+    "sound": "/icons/ear.svg",
+    "proximity": "/icons/radar.svg"
+  },
+  "warnings": {
+    "pointblank": "/icons/pointblank.svg",
+    "donut": "/icons/donut.svg",
+    "directional": "/icons/directional.svg",
+    "explosion": "/icons/explosion.svg",
+    "gaze": "/icons/gaze.svg",
+    "idle": "/icons/idle.svg",
+    "idle_gaze": "/icons/idle_gaze.svg",
+    "movement": "/icons/movement.svg",
+    "warning": "/icons/warning.svg"
+  },
+  "warningLabels": {
+    "pointblank": "Point-blank AoE",
+    "donut": "Donut AoE",
+    "directional": "Directional AoE",
+    "explosion": "Enrage / self-destruct",
+    "gaze": "Gaze",
+    "idle": "Out-of-combat ability",
+    "idle_gaze": "Out-of-combat gaze",
+    "movement": "Knockback / draw-in / heavy",
+    "warning": "Dangerous ability"
+  },
+  "warningDescriptions": {
+    "pointblank": "Large or untelegraphed point-blank AoE around the enemy",
+    "donut": "Large or untelegraphed donut AoE: safe spot is close in",
+    "directional": "Large or untelegraphed cone / line AoE",
+    "explosion": "High-damage enrage or self-destruct: kill it fast or get away",
+    "gaze": "Gaze attack: turn your back to the enemy",
+    "idle": "Uses an ability even when it has not noticed you",
+    "idle_gaze": "Uses a gaze attack even when it has not noticed you",
+    "movement": "Draw-in, knockback, Heavy, or another movement-affecting effect",
+    "warning": "Dangerous ability that does not fit the other categories"
+  },
+  "vulns": {
+    "bind:vulnerable": "/icons/bind.png",
+    "bind:immune": "/icons/bind_immune.png",
+    "bind:unknown": "/icons/bind_unknown.png",
+    "heavy:vulnerable": "/icons/heavy.png",
+    "heavy:immune": "/icons/heavy_immune.png",
+    "heavy:unknown": "/icons/heavy_unknown.png",
+    "sleep:vulnerable": "/icons/sleep.png",
+    "sleep:immune": "/icons/sleep_immune.png",
+    "sleep:unknown": "/icons/sleep_unknown.png",
+    "slow:vulnerable": "/icons/slow.png",
+    "slow:immune": "/icons/slow_immune.png",
+    "slow:unknown": "/icons/slow_unknown.png",
+    "stun:vulnerable": "/icons/stun.png",
+    "stun:immune": "/icons/stun_immune.png",
+    "stun:unknown": null,
+    "resolution:vulnerable": "/icons/resolution.png",
+    "resolution:immune": "/icons/resolution_immune.png",
+    "resolution:unknown": null
+  },
+  "damage": {
+    "physical": "/icons/physical.png",
+    "magic": "/icons/magic.png",
+    "unique": "/icons/unique.png"
+  },
+  "patrol": "/icons/patrol.svg",
+  "jobs": [
+    "PLD",
+    "WAR",
+    "DRK",
+    "GNB",
+    "WHM",
+    "SCH",
+    "AST",
+    "SGE",
+    "MNK",
+    "DRG",
+    "NIN",
+    "SAM",
+    "RPR",
+    "VPR",
+    "BRD",
+    "MCH",
+    "DNC",
+    "BLM",
+    "SMN",
+    "RDM",
+    "PCT"
+  ]
+}
