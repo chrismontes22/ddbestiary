@@ -14,7 +14,9 @@ All enemy data comes from the [Deep Dungeon Compendium](https://www.ddcompendium
 - Detailed (default) or compact enemy cards, pictures none (default) / small / large, your job
   (community difficulty ratings + your job's boss tips first), text size,
   and **Keep screen on** so your phone doesn't sleep mid-run.
-- The search on each dungeon page finds floors ("45", "41-50"), enemies and bosses.
+- **Dark or light theme**: the sun / moon button in the top bar (also under Display options → Appearance).
+- **Search** finds floors ("45", "41-50"), enemies and bosses: on the home page across every dungeon,
+  on a dungeon's page within that dungeon.
 
 ## How it fits together
 

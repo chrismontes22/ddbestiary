@@ -20,7 +20,7 @@
   const duration = reducedMotion() ? 0 : 180;
 </script>
 
-<article class="enemy" class:special={enemy.special} class:open>
+<article class="enemy a-{enemy.aggro ?? 'unknown'}" class:special={enemy.special} class:open>
   {#if img && pictures === 'large'}
     <img class="banner" src={img.src} alt={enemy.name} width={img.w} height={img.h} loading="lazy" decoding="async" />
   {/if}
@@ -88,17 +88,27 @@
 
 <style>
   .enemy {
+    --edge: var(--text-3);
+    position: relative;
     background: var(--surface);
-    border: 1px solid var(--card-line);
+    border: 1.5px solid var(--card-edge);
     border-radius: var(--radius);
     overflow: clip;
     box-shadow: var(--shadow-card);
     transition: border-color 0.2s;
   }
+  /* Coloured left edge = aggro type, so every card's outline stands out at a glance */
+  .enemy::before {
+    content: ''; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--edge); pointer-events: none;
+  }
+  .a-sight { --edge: var(--sight); }
+  .a-sound { --edge: var(--sound); }
+  .a-proximity { --edge: var(--proximity); }
   .enemy.special {
     border-style: dashed;
-    border-color: rgb(232 195 107 / 0.4);
-    background: linear-gradient(180deg, rgb(232 195 107 / 0.05), var(--surface) 55%);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 5%, transparent), var(--surface) 55%);
   }
 
   .banner {
@@ -113,10 +123,10 @@
   .enemy-head {
     width: 100%;
     display: flex; align-items: center; gap: 12px;
-    padding: 12px 12px 12px 14px;
+    padding: 13px 12px 13px 18px;
     border: 0;
-    border-bottom: 1px solid var(--border-2);
-    background: rgb(255 255 255 / 0.035);
+    border-bottom: 1.5px solid var(--border-3);
+    background: rgb(var(--ink) / 0.06);
     text-align: left; cursor: pointer;
   }
   .enemy-head:hover .enemy-name { color: var(--accent); }
@@ -128,20 +138,20 @@
     box-shadow: inset 0 0 0 1px var(--border-2);
   }
   .head-main { flex: 1; min-width: 0; display: grid; gap: 5px; }
-  .enemy-name { font-size: 1.06rem; font-weight: 650; letter-spacing: -0.015em; line-height: 1.25; color: var(--text); transition: color 0.15s; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+  .enemy-name { font-size: 1.12rem; font-weight: 720; letter-spacing: -0.02em; line-height: 1.25; color: var(--text); transition: color 0.15s; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; }
   .head-tags { display: flex; flex-wrap: wrap; gap: 4px; }
   .tag-patrol img { width: 8px; height: 13px; }
   .chev { color: var(--text-3); transition: transform 0.2s var(--ease); margin-left: -4px; }
   .open .chev { transform: rotate(180deg); }
 
-  .enemy-body { display: grid; gap: 12px; padding: 14px 14px 14px; }
+  .enemy-body { display: grid; gap: 12px; padding: 14px 14px 14px 18px; }
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
 
   .enemy-detail {
     display: grid; gap: 12px;
-    padding: 14px;
-    border-top: 1px solid var(--border-2);
-    background: rgb(0 0 0 / 0.16);
+    padding: 14px 14px 14px 18px;
+    border-top: 1.5px solid var(--border-3);
+    background: var(--sunken);
   }
   .aa-line { display: flex; align-items: center; gap: 6px; font-size: 0.86rem; }
   .aa-line b { text-transform: capitalize; font-weight: 600; }
@@ -154,9 +164,9 @@
   .ratings .mine { outline: 1.5px solid currentColor; }
 
   @media (min-width: 640px) {
-    .enemy-head { padding: 14px 16px; gap: 14px; }
-    .enemy-body { padding: 14px 16px 16px; }
-    .enemy-detail { padding: 16px; }
+    .enemy-head { padding: 15px 16px 15px 20px; gap: 14px; }
+    .enemy-body { padding: 14px 16px 16px 20px; }
+    .enemy-detail { padding: 16px 16px 16px 20px; }
     .thumb { width: 88px; height: 56px; }
   }
 </style>

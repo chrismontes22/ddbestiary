@@ -47,16 +47,16 @@
       scrollbar-width: thin;
     }
   }
-  .sn-dungeons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; border-radius: 12px; background: rgb(255 255 255 / 0.03); border: 1px solid var(--border-2); margin-bottom: 16px; }
+  .sn-dungeons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; border-radius: 12px; background: rgb(var(--ink) / 0.03); border: 1px solid var(--border-2); margin-bottom: 16px; }
   .sn-dungeons a { text-align: center; padding: 7px 0; border-radius: 9px; font-size: 0.82rem; font-weight: 600; color: var(--text-3); text-decoration: none; }
   .sn-dungeons a:hover { color: var(--text); background: var(--surface-2); }
   .sn-dungeons a.active { background: var(--surface-3); color: var(--accent); }
   .sn-sets { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
   .sn-set { display: grid; gap: 1px; padding: 8px 12px; border-radius: 10px; color: var(--text-2); text-decoration: none !important; }
-  .sn-set:hover { background: rgb(255 255 255 / 0.04); color: var(--text); }
+  .sn-set:hover { background: rgb(var(--ink) / 0.04); color: var(--text); }
   .sn-range { font-weight: 650; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
   .sn-boss { font-size: 0.75rem; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .current .sn-set { background: rgb(255 255 255 / 0.05); color: var(--accent); }
+  .current .sn-set { background: rgb(var(--ink) / 0.05); color: var(--accent); }
   .sn-floors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 8px 4px 10px; }
   .sn-floors a {
     display: grid; place-items: center; height: 34px; border-radius: 8px;
@@ -65,5 +65,5 @@
   }
   .sn-floors a:hover { background: var(--surface-3); color: var(--text); }
   .sn-floors a.boss { color: var(--boss); }
-  .sn-floors a.active { background: var(--accent); color: var(--accent-ink); }
+  .sn-floors a.active { background: var(--accent-fill); color: var(--accent-ink); }
 </style>

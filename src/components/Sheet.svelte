@@ -47,7 +47,7 @@
     color: var(--text);
     overflow: visible;
   }
-  .sheet::backdrop { background: rgb(4 5 8 / 0.62); backdrop-filter: blur(4px); }
+  .sheet::backdrop { background: var(--scrim); backdrop-filter: blur(4px); }
   .sheet[open] { animation: sheet-in 0.26s var(--ease); }
   .sheet[open]::backdrop { animation: fade-in 0.2s ease; }
 

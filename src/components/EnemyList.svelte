@@ -60,7 +60,7 @@
 </div>
 
 <style>
-  .enemy-list { display: grid; gap: 16px; }
+  .enemy-list { display: grid; gap: 18px; }
   .slot { display: grid; gap: 8px; scroll-margin-top: var(--jump-offset); }
   .to-glance {
     justify-self: start;
@@ -74,7 +74,7 @@
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s;
   }
-  .to-glance:hover { background: rgb(232 195 107 / 0.16); border-color: var(--accent); }
+  .to-glance:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: var(--accent); }
   .group-sep {
     display: flex; align-items: center; gap: 12px;
     margin: 8px 2px 0;

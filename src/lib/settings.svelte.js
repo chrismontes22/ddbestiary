@@ -12,6 +12,7 @@ export const DEFAULTS = {
   summary: true, //        "At a glance" list at the top of each floor
   job: '',
   textSize: 'm',
+  theme: 'dark', //        'dark' · 'light'
   keepAwake: false,
   swipe: true,
 };
@@ -21,6 +22,7 @@ const CHOICES = {
   density: ['compact', 'detailed'],
   pictures: ['none', 'small', 'large'],
   textSize: ['s', 'm', 'l', 'xl'],
+  theme: ['dark', 'light'],
 };
 
 // Settings saved by the previous version. Card style and pictures have new defaults,
@@ -71,6 +73,10 @@ $effect.root(() => {
   });
   $effect(() => {
     document.documentElement.dataset.text = settings.textSize;
+  });
+  $effect(() => {
+    document.documentElement.dataset.theme = settings.theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', settings.theme === 'light' ? '#f4f3ef' : '#0a0b0f');
   });
 });
 

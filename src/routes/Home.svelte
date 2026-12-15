@@ -1,11 +1,24 @@
 <script>
   import Icon from '../components/Icon.svelte';
   import Logo from '../components/Logo.svelte';
+  import SearchBox from '../components/SearchBox.svelte';
+  import { loadDungeon } from '../lib/data.js';
   import { DUNGEONS, dungeonByKey, setStarts } from '../lib/dungeons.js';
   import { settings, progress, floorHref, setView } from '../lib/settings.svelte.js';
   import { ui } from '../lib/ui.svelte.js';
 
   const last = $derived(progress.last && dungeonByKey(progress.last.dungeon) ? progress.last : null);
+
+  // The home-page search covers every dungeon; their data only downloads once you tap the box.
+  let sources = $state.raw([]);
+  let loading = $state(false);
+  function loadAll() {
+    if (loading || sources.length) return;
+    loading = true;
+    Promise.all(DUNGEONS.map((d) => loadDungeon(d.key)))
+      .then((all) => (sources = all), () => {})
+      .finally(() => (loading = false));
+  }
 </script>
 
 <div class="page home">
@@ -24,6 +37,10 @@
       </a>
     {/if}
   </section>
+
+  <div class="home-search">
+    <SearchBox {sources} {loading} placeholder="Search every dungeon: floor, enemy or boss…" onactivate={loadAll} />
+  </div>
 
   <h2 class="section-title">Choose a deep dungeon</h2>
   <div class="dungeons">
@@ -86,7 +103,7 @@
     display: flex; align-items: center; gap: 14px;
     padding: 14px 14px 14px 18px;
     border-radius: var(--radius);
-    background: linear-gradient(135deg, rgb(232 195 107 / 0.15), rgb(232 195 107 / 0.04));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 15%, transparent), color-mix(in srgb, var(--accent) 4%, transparent));
     border: 1px solid var(--accent-line);
     text-align: left; text-decoration: none !important;
     transition: transform 0.15s, border-color 0.15s;
@@ -95,8 +112,9 @@
   .resume-text { flex: 1; display: grid; gap: 2px; }
   .resume-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
   .resume-main { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; color: var(--text); }
-  .resume-go { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); }
+  .resume-go { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--accent-fill); color: var(--accent-ink); }
 
+  .home-search { max-width: 560px; margin: 26px auto 0; }
   .dungeons { display: grid; gap: 12px; }
   @media (min-width: 720px) { .dungeons { grid-template-columns: 1fr 1fr; } }
   .dcard {
@@ -126,7 +144,7 @@
   .dcard-sets::-webkit-scrollbar { display: none; }
   .dcard-sets a {
     flex: none; padding: 6px 11px; border-radius: 999px;
-    background: rgb(255 255 255 / 0.04); border: 1px solid var(--border-2);
+    background: rgb(var(--ink) / 0.04); border: 1px solid var(--border-2);
     color: var(--text-2); font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums;
     text-decoration: none;
   }

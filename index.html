@@ -18,6 +18,10 @@
       try {
         var s = JSON.parse(localStorage.getItem('ddguide.settings.v2') || localStorage.getItem('ddguide.settings.v1') || '{}');
         if (s.textSize) document.documentElement.dataset.text = s.textSize;
+        if (s.theme === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f3ef');
+        }
       } catch (e) {}
     </script>
   </head>

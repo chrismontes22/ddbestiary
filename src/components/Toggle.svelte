@@ -35,7 +35,7 @@
     background: var(--text-2);
     transition: transform 0.2s var(--ease), background 0.2s;
   }
-  input:checked + .t-switch { background: var(--accent); border-color: var(--accent); }
+  input:checked + .t-switch { background: var(--accent-fill); border-color: var(--accent-fill); }
   input:checked + .t-switch::after { transform: translateX(20px); background: var(--accent-ink); }
   input:focus-visible + .t-switch { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>

@@ -82,7 +82,7 @@
     display: grid; gap: 6px;
     padding: 12px 14px 13px;
     border-radius: 14px;
-    background: #20232c;
+    background: var(--popover);
     border: 1px solid var(--border-3);
     box-shadow: var(--shadow);
     font-size: 0.88rem; line-height: 1.45; color: var(--text-2);

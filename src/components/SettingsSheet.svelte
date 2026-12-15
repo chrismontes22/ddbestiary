@@ -17,6 +17,7 @@
     ['large', 'Large'],
   ];
   const sizes = [['s', 'Small'], ['m', 'Normal'], ['l', 'Large'], ['xl', 'Huge']];
+  const themes = [['dark', 'Dark', 'moon'], ['light', 'Light', 'sun']];
 </script>
 
 <!-- Little sketches of an enemy card, used as option previews -->
@@ -111,7 +112,15 @@
     </fieldset>
 
     <fieldset>
-      <legend>Text size</legend>
+      <legend>Appearance</legend>
+      <div class="themes" role="radiogroup" aria-label="Theme">
+        {#each themes as [v, label, icon] (v)}
+          <button type="button" role="radio" aria-checked={settings.theme === v} class:active={settings.theme === v} onclick={() => (settings.theme = v)}>
+            <Icon name={icon} size={18} /> {label}
+          </button>
+        {/each}
+      </div>
+      <div class="sub-legend">Text size</div>
       <div class="sizes" role="radiogroup" aria-label="Text size">
         {#each sizes as [v, label] (v)}
           <button type="button" role="radio" aria-checked={settings.textSize === v} class:active={settings.textSize === v} onclick={() => (settings.textSize = v)}>
@@ -160,12 +169,20 @@
   .sketch .ln { fill: var(--border-3); }
   .sketch .ln.strong { fill: var(--text-3); }
   .opt.active .sketch .frame { stroke: var(--accent-line); }
-  .opt.active .sketch .pic { fill: rgb(232 195 107 / 0.55); }
+  .opt.active .sketch .pic { fill: color-mix(in srgb, var(--accent) 55%, transparent); }
   .opt.active .sketch .ln.strong { fill: var(--accent); }
 
   .toggles { padding: 0 14px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border-2); }
   select { width: 100%; }
   .hint { margin-top: 8px; font-size: 0.8rem; color: var(--text-3); line-height: 1.45; }
+  .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .themes button {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-2); background: var(--surface);
+    font-weight: 600; cursor: pointer;
+  }
+  .themes button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   .sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .sizes button {
     display: grid; justify-items: center; gap: 2px;
