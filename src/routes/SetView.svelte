@@ -106,8 +106,8 @@
     <section class="floor-section" id="f-{n}" data-floor={n} use:observe aria-label="Floor {n}">
       <div class="floor-divider" class:boss={isBoss}>
         <h2 class="fd-title">
-          {#if isBoss}<Icon name="skull" size={16} />{/if}
-          <span class="fd-word">Floor</span> <span class="fd-num">{n}</span>
+          <span class="fd-word">Floor</span>
+          <span class="fd-num">{#if isBoss}<Icon name="skull" size={16} />{/if}{n}</span>
         </h2>
         {#if isBoss}
           <span class="fd-meta boss-name">{set.boss?.name ?? 'Final floor'}</span>
@@ -158,22 +158,31 @@
   .boss-line :global(svg) { color: var(--boss); }
   .boss-line b { color: var(--text); font-weight: 600; }
 
-  .floor-section { scroll-margin-top: var(--sticky-top); display: grid; gap: 14px; padding-bottom: 26px; }
+  .floor-section { scroll-margin-top: var(--sticky-top); display: grid; gap: 16px; padding-bottom: 30px; }
+  .floor-section + .floor-section { margin-top: 14px; }
+  /* Full-width band that marks where each floor starts (and stays pinned while you read it) */
   .floor-divider {
     position: sticky; top: var(--sticky-top); z-index: 10;
     height: var(--divider-h);
     display: flex; align-items: center; gap: 12px;
     margin: 0 -14px; padding: 0 14px;
-    background: rgb(10 11 15 / 0.93);
-    backdrop-filter: blur(14px) saturate(150%);
-    -webkit-backdrop-filter: blur(14px) saturate(150%);
-    border-bottom: 1px solid var(--border-2);
+    background: var(--surface-2);
+    border-top: 3px solid var(--accent-fill);
+    border-bottom: 1px solid var(--border-3);
+    box-shadow: 0 10px 20px -14px rgb(0 0 0 / 0.55);
   }
-  .fd-title { display: flex; align-items: center; gap: 6px; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
-  .fd-word { color: var(--text-3); font-weight: 600; }
-  .fd-num { color: var(--accent); font-variant-numeric: tabular-nums; }
-  .boss .fd-title { color: var(--boss); }
-  .boss .fd-num { color: var(--boss); }
+  .floor-divider.boss { border-top-color: var(--boss); }
+  .fd-title { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .fd-word { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2); }
+  .fd-num {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-width: 48px; height: 34px; padding: 0 10px;
+    border-radius: 10px;
+    background: var(--accent-fill); color: var(--accent-ink);
+    font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+  }
+  .boss .fd-word { color: var(--boss); }
+  .boss .fd-num { background: var(--boss); color: #fff; }
   .fd-meta { margin-left: auto; display: flex; gap: 10px; font-size: 0.85rem; font-weight: 650; color: var(--text-2); }
   .fd-mix { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
   .boss-name { color: var(--boss); font-weight: 600; max-width: 55%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
@@ -185,7 +194,7 @@
     padding: 18px 20px;
     border-radius: var(--radius);
     border: 1px solid var(--accent-line);
-    background: linear-gradient(135deg, rgb(232 195 107 / 0.14), rgb(232 195 107 / 0.03) 70%);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), color-mix(in srgb, var(--accent) 3%, transparent) 70%);
     color: var(--text); text-decoration: none !important;
     transition: border-color 0.15s, transform 0.15s;
   }
@@ -195,7 +204,7 @@
   .c-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
   .c-main { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
   .c-sub { font-size: 0.85rem; color: var(--text-3); }
-  .c-go { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); }
+  .c-go { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent-fill); color: var(--accent-ink); }
   .the-end { width: 100%; text-align: center; color: var(--text-3); padding: 16px; }
 
   @media (min-width: 640px) {

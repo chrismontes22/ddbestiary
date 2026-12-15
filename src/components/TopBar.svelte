@@ -4,7 +4,6 @@
   import { ui } from '../lib/ui.svelte.js';
   import { settings, setView } from '../lib/settings.svelte.js';
   import { setStartFor } from '../lib/dungeons.js';
-  import { wake } from '../lib/wakelock.svelte.js';
 
   let { r } = $props();
 
@@ -50,18 +49,14 @@
           </button>
         </div>
       {/if}
-      {#if wake.supported}
-        <button
-          type="button"
-          class="icon-btn"
-          class:on={settings.keepAwake}
-          aria-pressed={settings.keepAwake}
-          aria-label="Keep screen on"
-          title={settings.keepAwake ? 'Screen will stay on (tap to turn off)' : 'Keep screen on'}
-          onclick={() => (settings.keepAwake = !settings.keepAwake)}>
-          <Icon name="sun" />
-        </button>
-      {/if}
+      <button
+        type="button"
+        class="icon-btn"
+        aria-label={settings.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+        title={settings.theme === 'light' ? 'Dark mode' : 'Light mode'}
+        onclick={() => (settings.theme = settings.theme === 'light' ? 'dark' : 'light')}>
+        <Icon name={settings.theme === 'light' ? 'moon' : 'sun'} />
+      </button>
       <button type="button" class="icon-btn hide-xs" aria-label="Icon legend" title="Icon legend" onclick={() => (ui.legend = true)}>
         <Icon name="help" />
       </button>
@@ -76,7 +71,7 @@
   .topbar {
     position: sticky; top: 0; z-index: 40;
     padding-top: var(--safe-top);
-    background: rgb(10 11 15 / 0.9);
+    background: rgb(var(--bg-rgb) / 0.9);
     backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
     border-bottom: 1px solid var(--border-2);
@@ -97,7 +92,7 @@
 
   .seg {
     display: flex; padding: 3px; gap: 2px; margin-right: 4px;
-    border-radius: 12px; background: rgb(255 255 255 / 0.04); border: 1px solid var(--border-2);
+    border-radius: 12px; background: rgb(var(--ink) / 0.04); border: 1px solid var(--border-2);
   }
   .seg button {
     display: inline-flex; align-items: center; gap: 6px;
@@ -107,7 +102,7 @@
     transition: background 0.15s, color 0.15s;
   }
   .seg button:hover { color: var(--text); }
-  .seg button.active { background: var(--surface-3); color: var(--accent); box-shadow: var(--shadow-sm), inset 0 1px 0 rgb(255 255 255 / 0.05); }
+  .seg button.active { background: var(--surface-3); color: var(--accent); box-shadow: var(--shadow-sm), inset 0 1px 0 rgb(var(--ink) / 0.05); }
 
   @media (max-width: 520px) {
     .long { display: none; }

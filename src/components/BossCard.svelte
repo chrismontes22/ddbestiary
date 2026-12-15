@@ -106,7 +106,7 @@
   .has-img .boss-title {
     margin-top: -64px;
     padding-top: 24px;
-    background: linear-gradient(180deg, transparent, rgb(12 13 17 / 0.9) 45%, var(--surface));
+    background: linear-gradient(180deg, transparent, rgb(var(--bg-rgb) / 0.9) 45%, var(--surface));
   }
   .b-eyebrow {
     display: inline-flex; align-items: center; gap: 6px;

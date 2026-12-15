@@ -76,7 +76,7 @@
 <style>
   .glance {
     background: var(--surface);
-    border: 1px solid var(--card-line);
+    border: 1.5px solid var(--card-edge);
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow-card);
@@ -85,7 +85,7 @@
   .g-head {
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     padding: 12px 14px;
-    background: rgb(255 255 255 / 0.03);
+    background: rgb(var(--ink) / 0.03);
     border-bottom: 1px solid var(--border-2);
   }
   .g-head h2 { font-size: 0.98rem; font-weight: 650; letter-spacing: -0.01em; }
@@ -101,8 +101,8 @@
     min-height: 50px; padding: 4px 14px 4px 12px;
   }
   .g-list .g-row + .g-row { border-top: 1px solid var(--border); }
-  .g-list .g-row:hover { background: rgb(255 255 255 / 0.03); }
-  .g-list .g-row:has(.g-main:active) { background: rgb(255 255 255 / 0.06); }
+  .g-list .g-row:hover { background: rgb(var(--ink) / 0.03); }
+  .g-list .g-row:has(.g-main:active) { background: rgb(var(--ink) / 0.06); }
 
   .g-cols {
     min-height: 0; padding-top: 8px; padding-bottom: 6px;
@@ -122,7 +122,7 @@
   .g-main::after { content: ''; position: absolute; inset: 0; }
   .g-main:focus-visible { outline: none; }
   .g-main:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 10px; }
-  .g-name { font-weight: 600; font-size: 0.95rem; line-height: 1.3; min-width: 0; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+  .g-name { font-weight: 600; font-size: 0.95rem; line-height: 1.3; min-width: 0; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; }
   .g-row:hover .g-name { color: var(--accent); }
   .g-patrol { margin-left: 4px; padding: 0 6px; font-size: 0.64rem; vertical-align: 2px; }
 

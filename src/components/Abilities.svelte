@@ -32,11 +32,11 @@
   .ability {
     padding: 9px 12px;
     border-radius: var(--radius-xs);
-    background: rgb(255 255 255 / 0.025);
+    background: rgb(var(--ink) / 0.025);
     border: 1px solid var(--border-2);
     border-left: 3px solid var(--border-3);
   }
-  .ability.danger { border-left-color: var(--warn); background: linear-gradient(90deg, var(--warn-bg), rgb(255 255 255 / 0.02) 50%); }
+  .ability.danger { border-left-color: var(--warn); background: linear-gradient(90deg, var(--warn-bg), rgb(var(--ink) / 0.02) 50%); }
   .ab-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .ab-name { font-weight: 600; font-size: 0.9rem; letter-spacing: -0.005em; color: var(--text); }
   .ab-warn { width: 16px; height: 16px; }

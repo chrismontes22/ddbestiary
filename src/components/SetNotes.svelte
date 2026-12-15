@@ -29,7 +29,7 @@
     margin: 14px 0 0;
     display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px;
   }
-  .stat-grid div { padding: 8px 10px; border-radius: var(--radius-xs); background: rgb(255 255 255 / 0.03); border: 1px solid var(--border-2); }
+  .stat-grid div { padding: 8px 10px; border-radius: var(--radius-xs); background: rgb(var(--ink) / 0.03); border: 1px solid var(--border-2); }
   dt { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
   dd { margin: 2px 0 0; font-weight: 600; font-size: 0.92rem; }
 </style>
