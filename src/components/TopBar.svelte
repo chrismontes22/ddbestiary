@@ -92,7 +92,8 @@
     padding: 0 max(6px, env(safe-area-inset-right)) 0 max(4px, env(safe-area-inset-left));
   }
   .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; color: var(--text); text-decoration: none !important; min-width: 0; }
-  .brand-ff { flex: none; font-weight: 800; font-size: 1.02rem; letter-spacing: 0.02em; color: var(--accent); }
+  .brand-ff { flex: none; font-weight: 650; font-size: 0.98rem; letter-spacing: -0.01em; color: var(--accent); }
+  @media (max-width: 400px) { .brand-ff { font-size: 0.9rem; } }
   .brand-text { font-weight: 550; font-size: 0.98rem; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brand-text b { color: var(--accent); font-weight: 650; }
 

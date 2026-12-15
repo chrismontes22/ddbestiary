@@ -12,10 +12,11 @@
   let sources = $state.raw([]);
   let loading = $state(false);
   function loadAll() {
-    if (loading || sources.length) return;
+    if (loading || sources.length === DUNGEONS.length) return;
     loading = true;
-    Promise.all(DUNGEONS.map((d) => loadDungeon(d.key)))
-      .then((all) => (sources = all), () => {})
+    // Use whatever loaded, so one failed download doesn't hide the other dungeons (tapping again retries)
+    Promise.allSettled(DUNGEONS.map((d) => loadDungeon(d.key)))
+      .then((all) => (sources = all.filter((r) => r.status === 'fulfilled').map((r) => r.value)))
       .finally(() => (loading = false));
   }
 </script>
@@ -54,7 +55,7 @@
   </section>
 
   <div class="home-search">
-    <SearchBox {sources} {loading} placeholder="Search every dungeon: floor, enemy or boss…" onactivate={loadAll} />
+    <SearchBox {sources} {loading} everyDungeon placeholder="Search every dungeon: floor, enemy or boss…" onactivate={loadAll} />
   </div>
 
   <h2 class="section-title">Choose a deep dungeon</h2>
@@ -106,7 +107,7 @@
 
 <style>
   .hero { display: grid; justify-items: center; text-align: center; gap: 16px; padding: 30px 4px 6px; }
-  .ff14 { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.14em; color: var(--accent); line-height: 1; }
+  .ff14 { font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 750; letter-spacing: -0.045em; color: var(--accent); line-height: 1; }
   h1 { font-size: clamp(2.2rem, 9vw, 3.4rem); font-weight: 750; letter-spacing: -0.045em; line-height: 1; }
   h1 span { display: block; color: var(--accent); }
   .lede { max-width: 32rem; color: var(--text-2); font-size: 1.02rem; line-height: 1.55; }

@@ -1,38 +1,51 @@
 <script>
   import Icon from './Icon.svelte';
   import AggroBadge from './AggroBadge.svelte';
-  import { searchDungeon, setSummary, enemiesOn } from '../lib/data.js';
+  import { searchDungeon, setSummary, enemiesOn, normalizeQuery, isFloorWord, splitDungeonPrefix } from '../lib/data.js';
   import { floorHref } from '../lib/settings.svelte.js';
-  import { floorRanges } from '../lib/format.js';
+  import { floorRanges, reducedMotion } from '../lib/format.js';
 
   /**
    * Floor ("45"), floor set ("41-50"), enemy and boss search.
-   * sources: the loaded dungeon(s) to search. With several (home page), each result says which dungeon.
+   * sources: the loaded dungeon(s) to search. With several (home page), every result names its dungeon,
+   * and "potd 85" / "hoh mimic" limits the search to one of them.
    * onactivate: called on first focus, so the home page can load the data only when needed.
    */
-  let { sources = [], loading = false, placeholder = 'Find a floor, enemy or boss…', onactivate } = $props();
+  let { sources = [], loading = false, everyDungeon = false, placeholder = 'Find a floor, enemy or boss…', onactivate } = $props();
   let query = $state('');
+  let wrap;
 
-  const multi = $derived(sources.length > 1);
+  const multi = $derived(everyDungeon || sources.length > 1);
+  const q = $derived(normalizeQuery(query));
   const results = $derived.by(() => {
-    if (!query.trim()) return [];
+    if (!q) return [];
+    const { q: rest, only } = splitDungeonPrefix(q, sources);
     const out = [];
     for (const data of sources) {
-      // On the home page cap each dungeon, so one dungeon can't crowd out the others
-      for (const res of searchDungeon(data, query).slice(0, multi ? 12 : 40)) out.push({ ...res, data });
+      if (only && data.key !== only) continue;
+      // With every dungeon, cap each one so a single dungeon can't crowd out the others
+      for (const res of searchDungeon(data, rest).slice(0, multi && !only ? 10 : 40)) out.push({ ...res, data });
     }
-    return out;
+    // Floors first, then the best name matches; dungeons stay in order within each group
+    return out.sort((a, b) => a.score - b.score);
   });
 
-  /** "6 enemies · floors 41–50" or "Boss floor · Edda Blackbosom" */
+  /** "9 enemies" or "Boss: Edda Blackbosom" */
   function floorInfo(set, n) {
-    if (n === set.end) return set.boss?.name ? 'Boss floor · ' + set.boss.name : 'Final floor';
+    if (n === set.end) return set.boss?.name ? 'Boss: ' + set.boss.name : 'Final floor';
     const count = enemiesOn(set, n).filter((e) => !e.special).length;
-    return count + (count === 1 ? ' enemy' : ' enemies') + ' · floors ' + set.start + '–' + set.end;
+    return count + (count === 1 ? ' enemy' : ' enemies');
+  }
+
+  // Phones: move the box to the top of the screen so the keyboard doesn't hide the results
+  function bringIntoView() {
+    onactivate?.();
+    if (!matchMedia('(max-width: 719px)').matches) return;
+    setTimeout(() => wrap?.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' }), 300);
   }
 </script>
 
-<div class="search">
+<div class="search" bind:this={wrap}>
   <label class="search-box">
     <Icon name="search" size={18} />
     <span class="sr-only">{placeholder}</span>
@@ -40,24 +53,36 @@
       type="search"
       {placeholder}
       bind:value={query}
-      onfocus={() => onactivate?.()}
+      onfocus={bringIntoView}
       oninput={() => onactivate?.()}
+      onkeydown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); /* hide the keyboard to see every result */ }}
       autocomplete="off"
       spellcheck="false"
       enterkeyhint="search" />
   </label>
-  {#if query.trim()}
+  {#if q}
+    {#if isFloorWord(q)}
+      <p class="hint">Add a floor number, like <b>floor 85</b>{#if multi}, or <b>potd 85</b> for one dungeon{/if}.</p>
+    {/if}
     {#if results.length}
       <ul class="results">
         {#each results as res, i (i)}
-          <li>
+          <li style:--dc="var(--d-{res.data.key})">
             <a href={floorHref(res.data.key, res.floor)}>
               {#if res.kind === 'floor'}
-                <span class="r-num" class:boss={res.floor === res.set.end}>{res.floor}</span>
-                <span class="r-main"><b>Floor {res.floor}</b><small>{@render where(res.data)}{floorInfo(res.set, res.floor)}</small></span>
+                <span class="r-num" class:dg={multi} class:boss={res.floor === res.set.end}>{res.floor}</span>
+                {#if multi}
+                  <span class="r-main"><b>{res.data.name}</b><small>Floor {res.floor} · {floorInfo(res.set, res.floor)}</small></span>
+                {:else}
+                  <span class="r-main"><b>Floor {res.floor}</b><small>{floorInfo(res.set, res.floor)} · floors {res.set.start}–{res.set.end}</small></span>
+                {/if}
               {:else if res.kind === 'set'}
-                <span class="r-num wide">{res.set.start}–{res.set.end}</span>
-                <span class="r-main"><b>Floors {res.set.start}–{res.set.end}</b><small>{@render where(res.data)}{setSummary(res.set)}</small></span>
+                <span class="r-num wide" class:dg={multi}>{res.set.start}–{res.set.end}</span>
+                {#if multi}
+                  <span class="r-main"><b>{res.data.name}</b><small>Floors {res.set.start}–{res.set.end} · {setSummary(res.set)}</small></span>
+                {:else}
+                  <span class="r-main"><b>Floors {res.set.start}–{res.set.end}</b><small>{setSummary(res.set)}</small></span>
+                {/if}
               {:else if res.kind === 'boss'}
                 <span class="r-icon boss"><Icon name="skull" size={16} /></span>
                 <span class="r-main"><b>{res.set.boss.name}</b><small>{@render where(res.data)}Boss · floor {res.set.end}</small></span>
@@ -72,17 +97,18 @@
       </ul>
     {:else if loading}
       <p class="no-results">Loading the dungeons…</p>
-    {:else if query.trim().length >= 2}
-      <p class="no-results">Nothing matches “{query.trim()}”. Try a floor number like 45, or part of an enemy's name.</p>
+    {:else if q.length >= 2 && !isFloorWord(q)}
+      <p class="no-results">Nothing matches “{query.trim()}”. Try a floor number like 85, or part of an enemy's name.</p>
     {/if}
   {/if}
 </div>
 
 {#snippet where(data)}
-  {#if multi}<span class="r-dg" style:--dc="var(--d-{data.key})">{data.short}</span>{/if}
+  {#if multi}<span class="r-dg">{data.name}</span>{/if}
 {/snippet}
 
 <style>
+  .search { scroll-margin-top: calc(var(--sticky-top) + 12px); }
   .search-box {
     display: flex; align-items: center; gap: 10px;
     padding-left: 14px;
@@ -103,8 +129,9 @@
   .r-main { flex: 1; display: grid; line-height: 1.3; min-width: 0; }
   .r-main b { color: var(--text); font-weight: 600; }
   .r-main small { font-size: 0.8rem; }
-  .r-dg { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; font-weight: 650; color: var(--dc); }
+  .r-dg { display: inline-flex; align-items: center; gap: 5px; margin-right: 6px; font-weight: 650; color: var(--dc); }
   .r-dg::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--dc); }
+  .r-dg::after { content: '·'; margin-left: 1px; color: var(--text-3); font-weight: 400; }
   .r-icon { width: 34px; display: grid; place-items: center; }
   .r-icon.boss { color: var(--boss); }
   .r-num {
@@ -115,7 +142,14 @@
     box-shadow: inset 0 0 0 1px var(--accent-line);
     font-weight: 700; font-size: 0.85rem; font-variant-numeric: tabular-nums;
   }
+  /* Every-dungeon search: the number takes the dungeon's colour */
+  .r-num.dg {
+    background: color-mix(in srgb, var(--dc) 13%, transparent); color: var(--dc);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dc) 40%, transparent);
+  }
   .r-num.boss { background: var(--boss-soft); color: var(--boss); box-shadow: inset 0 0 0 1px var(--boss-line); }
   .r-num.wide { font-size: 0.75rem; }
+  .hint { margin-top: 10px; color: var(--text-3); font-size: 0.9rem; }
+  .hint b { color: var(--text); font-weight: 600; }
   .no-results { margin-top: 10px; color: var(--text-3); font-size: 0.9rem; }
 </style>
