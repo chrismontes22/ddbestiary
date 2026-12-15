@@ -26,6 +26,22 @@
     <Logo size={58} />
     <h1>Deep Dungeon <span>Floor Guide</span></h1>
     <p class="lede">Every enemy, floor by floor: aggro type, dangerous abilities and what they're weak to, readable at a glance on your phone in the middle of a run.</p>
+
+    <aside class="credit" aria-label="Where the data comes from">
+      <span class="credit-eyebrow">Data source</span>
+      <p>
+        All enemy data, stats, images and research come from
+        <strong>Daleven Vindhler</strong>'s
+        <a href="https://www.ddcompendium.com" target="_blank" rel="noopener noreferrer">Deep Dungeon Compendium</a>.
+        Huge thanks for creating and maintaining it.
+      </p>
+      <div class="credit-links">
+        <a class="btn sm credit-btn" href="https://www.ddcompendium.com" target="_blank" rel="noopener noreferrer">
+          Visit ddcompendium.com <Icon name="external" size={15} />
+        </a>
+        <a class="credit-src" href="https://github.com/djcooke/compendium" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+      </div>
+    </aside>
     {#if last}
       {@const d = dungeonByKey(last.dungeon)}
       <a class="resume" href={floorHref(d.key, last.floor)}>
@@ -80,13 +96,10 @@
     </button>
   </div>
 
-  <footer class="credits">
-    <h2>Credits</h2>
+  <footer class="foot">
     <p>
-      All enemy data, stats, images and research come from the
-      <a href="https://www.ddcompendium.com" target="_blank" rel="noopener noreferrer">Deep Dungeon Compendium</a>.
-      Huge thanks to <strong>Daleven Vindhler</strong> for creating and maintaining it. Source on
-      <a href="https://github.com/djcooke/compendium" target="_blank" rel="noopener noreferrer">GitHub</a>.
+      Enemy data from the <a href="https://www.ddcompendium.com" target="_blank" rel="noopener noreferrer">Deep Dungeon Compendium</a>
+      by Daleven Vindhler.
     </p>
     <p class="disclaimer">Unofficial fan project. FINAL FANTASY XIV © SQUARE ENIX CO., LTD.</p>
   </footer>
@@ -165,8 +178,24 @@
   .way-title { font-weight: 650; letter-spacing: -0.01em; }
   .way-desc { font-size: 0.85rem; color: var(--text-3); line-height: 1.45; }
 
-  .credits { margin-top: 44px; padding: 22px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-2); text-align: center; font-size: 0.88rem; color: var(--text-2); }
-  .credits h2 { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-  .credits p + p { margin-top: 8px; }
-  .disclaimer { font-size: 0.75rem; color: var(--text-3); }
+  .credit {
+    width: 100%; max-width: 460px;
+    display: grid; gap: 8px;
+    padding: 14px 16px 15px;
+    border-radius: var(--radius);
+    border: 1px solid var(--accent-line);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    text-align: left; font-size: 0.88rem; line-height: 1.5; color: var(--text-2);
+  }
+  .credit-eyebrow { font-size: 0.7rem; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
+  .credit strong { color: var(--text); font-weight: 650; }
+  .credit-links { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 2px; }
+  .credit-btn { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
+  .credit-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .credit-src { font-size: 0.82rem; color: var(--text-3); text-decoration: underline; text-underline-offset: 3px; }
+
+  .foot { margin-top: 44px; text-align: center; font-size: 0.82rem; color: var(--text-3); }
+  .foot p + p { margin-top: 6px; }
+  .disclaimer { font-size: 0.75rem; }
 </style>
