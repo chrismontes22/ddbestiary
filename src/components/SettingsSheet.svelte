@@ -47,7 +47,7 @@
   </svg>
 {/snippet}
 
-<Sheet bind:open={ui.settings} title="Display options">
+<Sheet bind:open={ui.settings} title="Display options" swipeClose>
   <div class="opts">
     <fieldset>
       <legend>Layout</legend>

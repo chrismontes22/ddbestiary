@@ -1,6 +1,5 @@
 <script>
   import Icon from './Icon.svelte';
-  import Logo from './Logo.svelte';
   import { ui, here } from '../lib/ui.svelte.js';
   import { settings, setView } from '../lib/settings.svelte.js';
   import { setStartFor } from '../lib/dungeons.js';
@@ -23,7 +22,7 @@
   <div class="tb">
     {#if r.name === 'home'}
       <a class="brand" href="/" aria-label="Deep Dungeon Floor Guide home">
-        <Logo size={30} />
+        <span class="brand-ff">FF14</span>
         <span class="brand-text">Deep Dungeon <b>Floor Guide</b></span>
       </a>
     {:else}
@@ -93,6 +92,7 @@
     padding: 0 max(6px, env(safe-area-inset-right)) 0 max(4px, env(safe-area-inset-left));
   }
   .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; color: var(--text); text-decoration: none !important; min-width: 0; }
+  .brand-ff { flex: none; font-weight: 800; font-size: 1.02rem; letter-spacing: 0.02em; color: var(--accent); }
   .brand-text { font-weight: 550; font-size: 0.98rem; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brand-text b { color: var(--accent); font-weight: 650; }
 
@@ -100,9 +100,9 @@
   .tb-main { font-weight: 650; font-size: 0.96rem; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tb-sub { font-size: 0.75rem; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 
-  .tb-floor-main { display: flex; align-items: baseline; gap: 7px; line-height: 1.1; }
-  .tb-word { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
-  .tb-num { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .tb-floor-main { display: flex; align-items: baseline; gap: 8px; line-height: 1.05; }
+  .tb-word { font-size: 1rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+  .tb-num { font-size: 1.9rem; font-weight: 850; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
   .boss .tb-word, .boss .tb-num { color: var(--boss); }
 
   .short { display: none; }

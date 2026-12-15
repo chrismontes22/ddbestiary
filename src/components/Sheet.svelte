@@ -1,8 +1,12 @@
 <script>
   import Icon from './Icon.svelte';
+  import { dragToClose } from '../lib/swipe.js';
 
-  /** Bottom sheet on phones, centred dialog on larger screens. Uses native <dialog>. */
-  let { open = $bindable(false), title, children, footer, onopen } = $props();
+  /**
+   * Bottom sheet on phones, centred dialog on larger screens. Uses native <dialog>.
+   * swipeClose: on phones the sheet can be pulled down to close it.
+   */
+  let { open = $bindable(false), title, children, footer, onopen, swipeClose = false } = $props();
   let dlg;
 
   $effect(() => {
@@ -23,7 +27,7 @@
   onclose={() => (open = false)}
   onclick={(e) => { if (e.target === dlg) open = false; }}>
   {#if open}
-    <div class="sheet-panel">
+    <div class="sheet-panel" use:dragToClose={{ enabled: swipeClose, onclose: () => (open = false) }}>
       <div class="grabber" aria-hidden="true"></div>
       <header class="sheet-head">
         <h2>{title}</h2>
@@ -47,7 +51,7 @@
     color: var(--text);
     overflow: visible;
   }
-  .sheet::backdrop { background: var(--scrim); backdrop-filter: blur(4px); }
+  .sheet::backdrop { background: var(--scrim); backdrop-filter: blur(4px); opacity: calc(1 - var(--sheet-pull, 0)); }
   .sheet[open] { animation: sheet-in 0.26s var(--ease); }
   .sheet[open]::backdrop { animation: fade-in 0.2s ease; }
 
