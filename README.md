@@ -6,11 +6,15 @@ All enemy data comes from the [Deep Dungeon Compendium](https://www.ddcompendium
 
 **Ways to read it** (switch any time from the top bar or the ⚙ options):
 
-- **One floor per page**: big floor number, swipe or tap the arrows to change floor.
-- **All floors on one page**: every floor in one scroll, with sticky floor dividers and collapsible floor sets.
-- Compact or detailed enemy cards, pictures on/off, "At a glance" list, text size,
-  your job (shows community difficulty ratings + your job's boss tips first),
+- **One floor per page** (`/potd/54`): big floor number, swipe or tap the arrows to change floor.
+- **All floors** (`/potd/51-60`): all 10 floors of a set on one page with sticky floor dividers;
+  scroll down to continue, then on to the next set. Old `/potd/all?f=54` links redirect here.
+- **At a glance** table at the top of every floor: tap an enemy to bring its card to the top of the
+  screen (with a "Back to At a glance" button), or tap a warning icon to see what it means.
+- Detailed (default) or compact enemy cards, pictures none (default) / small / large, your job
+  (community difficulty ratings + your job's boss tips first), text size,
   and **Keep screen on** so your phone doesn't sleep mid-run.
+- The search on each dungeon page finds floors ("45", "41-50"), enemies and bosses.
 
 ## How it fits together
 

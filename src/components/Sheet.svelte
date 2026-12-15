@@ -47,7 +47,7 @@
     color: var(--text);
     overflow: visible;
   }
-  .sheet::backdrop { background: rgb(4 6 10 / 0.66); backdrop-filter: blur(3px); }
+  .sheet::backdrop { background: rgb(4 5 8 / 0.62); backdrop-filter: blur(4px); }
   .sheet[open] { animation: sheet-in 0.26s var(--ease); }
   .sheet[open]::backdrop { animation: fade-in 0.2s ease; }
 
@@ -55,18 +55,18 @@
     display: flex; flex-direction: column;
     max-height: 88dvh;
     background: var(--bg-2);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-3);
     border-bottom: 0;
-    border-radius: 22px 22px 0 0;
+    border-radius: 24px 24px 0 0;
     box-shadow: var(--shadow);
     padding-bottom: var(--safe-bottom);
   }
-  .grabber { width: 38px; height: 4px; border-radius: 4px; background: var(--border-2); margin: 8px auto 0; }
+  .grabber { width: 38px; height: 4px; border-radius: 4px; background: var(--border-3); margin: 8px auto 0; }
   .sheet-head {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 6px 8px 6px 20px;
   }
-  .sheet-head h2 { font-size: 1.1rem; font-weight: 700; }
+  .sheet-head h2 { font-size: 1.15rem; font-weight: 650; letter-spacing: -0.02em; }
   .sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px 20px; }
   .sheet-foot {
     display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between;
@@ -76,7 +76,7 @@
   @media (min-width: 720px) {
     .sheet { margin: auto; width: min(560px, calc(100% - 48px)); max-height: 84dvh; }
     .sheet[open] { animation: pop-in 0.2s var(--ease); }
-    .sheet-panel { border-radius: 22px; border-bottom: 1px solid var(--border); max-height: 84dvh; padding-bottom: 0; }
+    .sheet-panel { border-radius: 24px; border-bottom: 1px solid var(--border-3); max-height: 84dvh; padding-bottom: 0; }
     .grabber { display: none; }
     .sheet-head { padding-top: 12px; }
   }

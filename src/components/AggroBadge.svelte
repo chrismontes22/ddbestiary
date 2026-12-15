@@ -19,10 +19,10 @@
     flex: none;
     padding: 3px 9px 3px 6px;
     border-radius: 999px;
-    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.01em;
     color: var(--c);
-    background: color-mix(in srgb, var(--c) 13%, transparent);
-    border: 1px solid color-mix(in srgb, var(--c) 32%, transparent);
+    background: color-mix(in srgb, var(--c) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
     white-space: nowrap;
   }
   .aggro img { width: 18px; height: 18px; display: block; }

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Deep Dungeon Floor Guide</title>
     <meta name="description" content="A fast, phone-friendly floor-by-floor companion for FFXIV Deep Dungeons: Palace of the Dead, Heaven-on-High, Eureka Orthos and Pilgrim's Traverse." />
-    <meta name="theme-color" content="#0a0c11" />
+    <meta name="theme-color" content="#0a0b0f" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -16,7 +16,7 @@
     <script>
       // Apply saved text size before first paint (avoids a size "jump" on load)
       try {
-        var s = JSON.parse(localStorage.getItem('ddguide.settings.v1') || '{}');
+        var s = JSON.parse(localStorage.getItem('ddguide.settings.v2') || localStorage.getItem('ddguide.settings.v1') || '{}');
         if (s.textSize) document.documentElement.dataset.text = s.textSize;
       } catch (e) {}
     </script>

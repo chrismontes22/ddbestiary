@@ -4,22 +4,28 @@
   import FloorBar from '../components/FloorBar.svelte';
   import FloorPicker from '../components/FloorPicker.svelte';
   import FloorView from './FloorView.svelte';
-  import ScrollView from './ScrollView.svelte';
+  import SetView from './SetView.svelte';
   import { navigate, route, queryFloor } from '../lib/router.svelte.js';
-  import { progress } from '../lib/settings.svelte.js';
+  import { setFor } from '../lib/data.js';
+  import { setHref } from '../lib/dungeons.js';
   import { ui } from '../lib/ui.svelte.js';
 
-  /** Shared frame for both layouts: desktop sidebar + bottom floor bar + floor picker. */
-  let { data, mode, floor } = $props();
+  /**
+   * Shared frame for both layouts: desktop sidebar + bottom floor bar + floor picker.
+   * mode 'floor' = one floor per page · mode 'set' = all ten floors of a set on one page
+   */
+  let { data, mode, floor = 1, start = 1 } = $props();
 
+  const set = $derived(setFor(data, mode === 'set' ? start : floor));
   let scroller = $state();
-  let visibleFloor = $state(untrack(() => queryFloor() || progress.floors[data.key] || 1));
-  const current = $derived(mode === 'floor' ? floor : visibleFloor);
+  let visibleFloor = $state(untrack(() => queryFloor() || start));
+  const current = $derived(mode === 'floor' ? floor : Math.max(set.start, Math.min(set.end, visibleFloor)));
 
   function go(n) {
     if (n < 1 || n > data.maxFloor) return;
     if (mode === 'floor') navigate('/' + data.key + '/' + n, { replace: true });
-    else scroller?.scrollToFloor(n);
+    else if (n >= set.start && n <= set.end) scroller?.scrollToFloor(n);
+    else navigate(setHref(data.key, n), { replace: true });
   }
 </script>
 
@@ -29,7 +35,9 @@
     {#if mode === 'floor'}
       <FloorView {data} {floor} {go} />
     {:else}
-      <ScrollView bind:this={scroller} {data} target={queryFloor()} jumpKey={route.key} oncurrent={(n) => (visibleFloor = n)} />
+      {#key set.start}
+        <SetView bind:this={scroller} {data} {set} target={queryFloor()} jumpKey={route.key} oncurrent={(n) => (visibleFloor = n)} />
+      {/key}
     {/if}
   </div>
 </div>

@@ -3,13 +3,17 @@
   import TopBar from './components/TopBar.svelte';
   import SettingsSheet from './components/SettingsSheet.svelte';
   import LegendSheet from './components/LegendSheet.svelte';
+  import WarnTip from './components/WarnTip.svelte';
   import Home from './routes/Home.svelte';
   import DungeonOverview from './routes/DungeonOverview.svelte';
   import DungeonShell from './routes/DungeonShell.svelte';
   import NotFound from './routes/NotFound.svelte';
-  import { route, parseRoute } from './lib/router.svelte.js';
+  import { route, parseRoute, navigate, queryFloor } from './lib/router.svelte.js';
   import { loadDungeon } from './lib/data.js';
-  import { settings } from './lib/settings.svelte.js';
+  import { settings, progress } from './lib/settings.svelte.js';
+  import { setHref } from './lib/dungeons.js';
+  import { hideTip } from './lib/tip.svelte.js';
+  import { resetJumpSpace } from './lib/scroll.js';
   import './lib/wakelock.svelte.js';
 
   const r = $derived(parseRoute(route.path));
@@ -32,19 +36,35 @@
     return () => { live = false; };
   });
 
+  // Old "/potd/all?f=54" links → the "All floors" page of the set holding that floor
+  $effect(() => {
+    if (r.name !== 'legacy-all') return;
+    const k = r.dungeon.key;
+    untrack(() => navigate(setHref(k, queryFloor() || progress.floors[k] || 1), { replace: true }));
+  });
+
   // Opening a layout (e.g. via a shared link) makes it the preferred one.
   $effect(() => {
-    if (r.name === 'floor' || r.name === 'all') {
-      const want = r.name === 'all' ? 'all' : 'floor';
+    if (r.name === 'floor' || r.name === 'set') {
+      const want = r.name === 'set' ? 'all' : 'floor';
       if (untrack(() => settings.view) !== want) settings.view = want;
     }
+  });
+
+  // Every navigation: close the warning bubble and drop the extra "jump" space.
+  $effect(() => {
+    route.key;
+    untrack(() => {
+      hideTip();
+      resetJumpSpace();
+    });
   });
 
   $effect(() => {
     const app = 'DD Floor Guide';
     document.title =
       r.name === 'floor' ? 'Floor ' + r.floor + ' · ' + r.dungeon.short + ' · ' + app
-      : r.name === 'all' ? r.dungeon.name + ' (all floors) · ' + app
+      : r.name === 'set' ? 'Floors ' + r.start + '–' + r.end + ' · ' + r.dungeon.short + ' · ' + app
       : r.name === 'dungeon' ? r.dungeon.name + ' · ' + app
       : r.name === 'notfound' ? 'Not found · ' + app
       : 'Deep Dungeon Floor Guide';
@@ -57,6 +77,8 @@
   <Home />
 {:else if r.name === 'notfound'}
   <NotFound />
+{:else if r.name === 'legacy-all'}
+  <div class="page state" aria-busy="true"></div>
 {:else if error}
   <div class="page state">
     <p>Couldn't load {r.dungeon.name}. Check your connection.</p>
@@ -71,18 +93,22 @@
   <DungeonOverview {data} />
 {:else}
   {#key data.key}
-    <DungeonShell {data} mode={r.name} floor={r.floor} />
+    <DungeonShell {data} mode={r.name} floor={r.floor} start={r.start} />
   {/key}
 {/if}
 
+<!-- Grows when "At a glance" needs to scroll a card near the end of the page up to the top -->
+<div id="jump-space" aria-hidden="true"></div>
+
 <SettingsSheet />
 <LegendSheet />
+<WarnTip />
 
 <style>
   .state { display: grid; justify-items: center; gap: 14px; padding-top: 90px; color: var(--text-2); text-align: center; }
   .spinner {
-    width: 34px; height: 34px; border-radius: 50%;
-    border: 3px solid var(--surface-3); border-top-color: var(--accent);
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 2.5px solid var(--surface-3); border-top-color: var(--accent);
     animation: spin 0.8s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }

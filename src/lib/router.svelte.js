@@ -29,17 +29,30 @@ document.addEventListener('click', (e) => {
   navigate(href);
 });
 
-/** '/potd/54' → { name: 'floor', dungeon, floor: 54 } */
+/**
+ * '/potd'       → { name: 'dungeon', dungeon }
+ * '/potd/54'    → { name: 'floor', dungeon, floor: 54 }
+ * '/potd/51-60' → { name: 'set', dungeon, start: 51, end: 60 }   ("All floors" of one floor set)
+ * '/potd/all'   → { name: 'legacy-all', dungeon }                 (old link; redirected to a set)
+ */
 export function parseRoute(path) {
   const parts = path.replace(/\/+$/, '').split('/').filter(Boolean);
   if (!parts.length) return { name: 'home' };
   const dungeon = DUNGEONS.find((d) => d.key === parts[0].toLowerCase());
   if (!dungeon) return { name: 'notfound' };
   if (parts.length === 1) return { name: 'dungeon', dungeon };
-  if (parts.length === 2 && parts[1] === 'all') return { name: 'all', dungeon };
-  if (parts.length === 2 && /^\d+$/.test(parts[1])) {
-    const floor = +parts[1];
+  if (parts.length !== 2) return { name: 'notfound' };
+  const seg = parts[1];
+  if (seg === 'all') return { name: 'legacy-all', dungeon };
+  if (/^\d+$/.test(seg)) {
+    const floor = +seg;
     if (floor >= 1 && floor <= dungeon.maxFloor) return { name: 'floor', dungeon, floor };
+  }
+  const m = /^(\d+)-(\d+)$/.exec(seg);
+  if (m) {
+    const start = +m[1];
+    const end = +m[2];
+    if (start % 10 === 1 && end === start + 9 && end <= dungeon.maxFloor) return { name: 'set', dungeon, start, end };
   }
   return { name: 'notfound' };
 }

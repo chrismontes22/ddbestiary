@@ -9,7 +9,7 @@
   import { settings, rememberFloor } from '../lib/settings.svelte.js';
   import { anySheetOpen } from '../lib/ui.svelte.js';
   import { swipe } from '../lib/swipe.js';
-  import { reducedMotion } from '../lib/format.js';
+  import { bringToTop, flash } from '../lib/scroll.js';
 
   /** "One floor per page" layout. */
   let { data, floor, go } = $props();
@@ -17,7 +17,10 @@
   const set = $derived(setFor(data, floor));
   const isBoss = $derived(floor === set.end);
   const enemies = $derived(enemiesOn(set, floor));
-  let list = $state();
+
+  // The card picked in "At a glance" (gets a "Back to At a glance" button above it)
+  let jump = $state({ floor: 0, id: null });
+  const jumped = $derived(jump.floor === floor ? jump.id : null);
 
   $effect(() => rememberFloor(data.key, floor));
 
@@ -28,15 +31,17 @@
     else if (e.key === 'ArrowRight') go(floor + 1);
   }
 
-  async function jump(enemy) {
-    list?.reveal(enemy.id);
+  async function onjump(enemy) {
+    jump = { floor, id: enemy.id };
     await tick();
-    const el = document.getElementById('e-' + enemy.id);
-    if (!el) return;
-    el.scrollIntoView({ behavior: reducedMotion() ? 'instant' : 'smooth', block: 'start' });
-    el.classList.remove('flash');
-    void el.offsetWidth;
-    el.classList.add('flash');
+    const slot = document.getElementById('e-' + enemy.id);
+    bringToTop(slot);
+    flash(slot?.querySelector('.enemy'));
+  }
+
+  function back() {
+    bringToTop(document.getElementById('glance-' + floor));
+    jump = { floor: 0, id: null };
   }
 </script>
 
@@ -52,10 +57,10 @@
   {:else}
     <div class="stack">
       {#if settings.summary && enemies.length > 1}
-        <EnemyGlance {enemies} {floor} onjump={jump} />
+        <EnemyGlance {enemies} {floor} id="glance-{floor}" {onjump} />
       {/if}
       {#key set.start}
-        <EnemyList bind:this={list} {set} {floor} />
+        <EnemyList {set} {floor} {jumped} onback={back} />
       {/key}
     </div>
   {/if}
@@ -72,6 +77,6 @@
 
 <style>
   .floor-view { min-height: 60dvh; }
-  .stack { display: grid; gap: 14px; }
-  .end-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; }
+  .stack { display: grid; gap: 16px; }
+  .end-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 28px; }
 </style>

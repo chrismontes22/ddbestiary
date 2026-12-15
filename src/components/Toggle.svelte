@@ -20,13 +20,13 @@
   }
   .toggle + :global(.toggle) { border-top: 1px solid var(--border); }
   .t-text { flex: 1; display: grid; gap: 2px; }
-  .t-label { font-weight: 600; font-size: 0.95rem; }
+  .t-label { font-weight: 550; font-size: 0.95rem; letter-spacing: -0.01em; }
   .t-desc { font-size: 0.8rem; color: var(--text-3); line-height: 1.4; }
   input { position: absolute; opacity: 0; pointer-events: none; }
   .t-switch {
     flex: none; position: relative;
     width: 48px; height: 28px; border-radius: 999px;
-    background: var(--surface-3); border: 1px solid var(--border-2);
+    background: var(--surface-3); border: 1px solid var(--border-3);
     transition: background 0.2s, border-color 0.2s;
   }
   .t-switch::after {
@@ -35,7 +35,7 @@
     background: var(--text-2);
     transition: transform 0.2s var(--ease), background 0.2s;
   }
-  input:checked + .t-switch { background: var(--accent-2); border-color: var(--accent-2); }
-  input:checked + .t-switch::after { transform: translateX(20px); background: #fff8dd; }
+  input:checked + .t-switch { background: var(--accent); border-color: var(--accent); }
+  input:checked + .t-switch::after { transform: translateX(20px); background: var(--accent-ink); }
   input:focus-visible + .t-switch { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>

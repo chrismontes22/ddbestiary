@@ -11,6 +11,6 @@
 
 <style>
   .nf { display: grid; justify-items: center; text-align: center; gap: 12px; padding-top: 80px; }
-  h1 { font-family: var(--font-display); font-size: 2rem; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; }
   p { color: var(--text-2); }
 </style>
