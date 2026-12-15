@@ -1,10 +1,14 @@
 <script>
   import EnemyCard from './EnemyCard.svelte';
+  import Icon from './Icon.svelte';
   import { enemiesOn } from '../lib/data.js';
   import { settings } from '../lib/settings.svelte.js';
 
-  /** All enemy cards for one floor: regular enemies, then mimics & rare spawns. */
-  let { set, floor, idPrefix = '' } = $props();
+  /**
+   * All enemy cards for one floor: regular enemies, then mimics & rare spawns.
+   * jumped = the card picked in "At a glance": it opens and gets a "Back to At a glance" button.
+   */
+  let { set, floor, idPrefix = '', jumped = null, onback } = $props();
 
   const list = $derived(enemiesOn(set, floor));
   const regular = $derived(list.filter((e) => !e.special));
@@ -20,26 +24,27 @@
     }
   });
 
-  const isOpen = (id) => overrides[id] ?? settings.density === 'detailed';
+  const isOpen = (id) => overrides[id] ?? (id === jumped || settings.density === 'detailed');
   const toggle = (id) => (overrides[id] = !isOpen(id));
-
-  /** Used by "At a glance" to open a card before scrolling to it. */
-  export function reveal(id) {
-    overrides[id] = true;
-  }
 </script>
 
 {#snippet cards(items)}
   {#each items as e (e.id)}
-    <EnemyCard
-      enemy={e}
-      {set}
-      {floor}
-      id="{idPrefix}e-{e.id}"
-      open={isOpen(e.id)}
-      ontoggle={() => toggle(e.id)}
-      showImage={settings.images}
-      job={settings.job} />
+    <div class="slot" id="{idPrefix}e-{e.id}">
+      {#if jumped === e.id && onback}
+        <button type="button" class="to-glance" onclick={onback}>
+          <Icon name="arrow-up" size={16} /> Back to At a glance
+        </button>
+      {/if}
+      <EnemyCard
+        enemy={e}
+        {set}
+        {floor}
+        open={isOpen(e.id)}
+        ontoggle={() => toggle(e.id)}
+        pictures={settings.pictures}
+        job={settings.job} />
+    </div>
   {/each}
 {/snippet}
 
@@ -55,14 +60,28 @@
 </div>
 
 <style>
-  .enemy-list { display: grid; gap: 10px; }
+  .enemy-list { display: grid; gap: 16px; }
+  .slot { display: grid; gap: 8px; scroll-margin-top: var(--jump-offset); }
+  .to-glance {
+    justify-self: start;
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 36px; padding: 0 14px 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.85rem; font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .to-glance:hover { background: rgb(232 195 107 / 0.16); border-color: var(--accent); }
   .group-sep {
     display: flex; align-items: center; gap: 12px;
-    margin: 10px 2px 2px;
+    margin: 8px 2px 0;
     color: var(--accent);
-    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    font-size: 0.7rem; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase;
   }
   .group-sep::before, .group-sep::after { content: ''; flex: 1; height: 1px; background: var(--accent-line); }
   .group-sep::before { flex: 0 0 14px; }
-  .empty { padding: 24px; text-align: center; color: var(--text-3); border: 1px dashed var(--border-2); border-radius: var(--radius); }
+  .empty { padding: 24px; text-align: center; color: var(--text-3); border: 1px dashed var(--border-3); border-radius: var(--radius); }
 </style>

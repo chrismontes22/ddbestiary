@@ -18,7 +18,7 @@
     min-width: 0;
   }
   .stat-aa { --c: var(--aa); }
-  .s-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; color: var(--text-3); }
+  .s-label { font-size: 0.68rem; font-weight: 650; letter-spacing: 0.07em; color: var(--text-3); }
   .s-track {
     position: relative; height: 6px; border-radius: 6px; overflow: hidden;
     background: color-mix(in srgb, var(--c) 12%, var(--surface-3));
@@ -32,7 +32,7 @@
     background: repeating-linear-gradient(-45deg, var(--c) 0 5px, color-mix(in srgb, var(--c) 55%, transparent) 5px 10px);
   }
   .s-val {
-    font-size: 0.85rem; font-weight: 700; color: var(--text);
+    font-size: 0.86rem; font-weight: 600; color: var(--text);
     font-variant-numeric: tabular-nums;
     min-width: 3.4em; text-align: right;
   }

@@ -19,6 +19,7 @@
 
     <section>
       <h3>Warnings</h3>
+      <p class="p">Tap any warning icon on a floor to see what it means and which ability causes it.</p>
       <ul>
         {#each Object.keys(icons.warningLabels) as w (w)}
           <li><img class="w" src={icons.warnings[w]} alt="" width="22" height="22" /><span><b>{icons.warningLabels[w]}</b> · {icons.warningDescriptions[w]}</span></li>
@@ -60,7 +61,7 @@
 
 <style>
   .legend { display: grid; gap: 22px; }
-  h3 { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin-bottom: 10px; }
+  h3 { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-3); margin-bottom: 10px; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   li { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: center; font-size: 0.88rem; color: var(--text-2); }
   li > :first-child { justify-self: start; }
@@ -70,7 +71,7 @@
   .p { font-size: 0.88rem; color: var(--text-2); line-height: 1.5; margin-bottom: 10px; }
   .p b { color: var(--text); }
   .vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .vcell { display: grid; justify-items: center; gap: 4px; padding: 8px; border-radius: var(--radius-xs); background: var(--surface); border: 1px solid var(--border); font-size: 0.8rem; font-weight: 600; }
+  .vcell { display: grid; justify-items: center; gap: 4px; padding: 8px; border-radius: var(--radius-xs); background: var(--surface); border: 1px solid var(--border-2); font-size: 0.8rem; font-weight: 600; }
   .vpair { display: flex; gap: 6px; }
   .dim { opacity: 0.55; }
 </style>

@@ -2,15 +2,15 @@
   import Icon from './Icon.svelte';
   import Logo from './Logo.svelte';
   import { ui } from '../lib/ui.svelte.js';
-  import { settings, progress, setView } from '../lib/settings.svelte.js';
+  import { settings, setView } from '../lib/settings.svelte.js';
+  import { setStartFor } from '../lib/dungeons.js';
   import { wake } from '../lib/wakelock.svelte.js';
 
   let { r } = $props();
 
-  const inDungeon = $derived(r.name === 'floor' || r.name === 'all' || r.name === 'dungeon');
-  const layoutRoute = $derived(r.name === 'floor' || r.name === 'all');
-  const floor = $derived(r.name === 'floor' ? r.floor : r.dungeon ? progress.floors[r.dungeon.key] || 1 : 1);
-  const setStart = $derived(Math.floor((floor - 1) / 10) * 10 + 1);
+  const layoutRoute = $derived(r.name === 'floor' || r.name === 'set');
+  const inDungeon = $derived(layoutRoute || r.name === 'dungeon');
+  const setStart = $derived(r.name === 'set' ? r.start : r.name === 'floor' ? setStartFor(r.floor) : 1);
   const backHref = $derived(layoutRoute ? '/' + r.dungeon.key : '/');
 </script>
 
@@ -29,7 +29,7 @@
         {#if inDungeon}
           <span class="tb-main"><span class="long">{r.dungeon.name}</span><span class="short">{r.dungeon.short}</span></span>
           {#if layoutRoute}
-            <span class="tb-sub">{r.name === 'all' ? 'All floors' : 'Floors ' + setStart + '–' + (setStart + 9)}</span>
+            <span class="tb-sub">Floors {setStart}–{setStart + 9}</span>
           {:else}
             <span class="tb-sub">Floors 1–{r.dungeon.maxFloor}</span>
           {/if}
@@ -45,7 +45,7 @@
           <button type="button" class:active={settings.view === 'floor'} aria-pressed={settings.view === 'floor'} onclick={() => setView('floor')} title="One floor per page">
             <Icon name="page" size={17} /><span>Floor</span>
           </button>
-          <button type="button" class:active={settings.view === 'all'} aria-pressed={settings.view === 'all'} onclick={() => setView('all')} title="All floors on one page">
+          <button type="button" class:active={settings.view === 'all'} aria-pressed={settings.view === 'all'} onclick={() => setView('all')} title="All 10 floors of the set on one page">
             <Icon name="layers" size={17} /><span>All</span>
           </button>
         </div>
@@ -76,10 +76,10 @@
   .topbar {
     position: sticky; top: 0; z-index: 40;
     padding-top: var(--safe-top);
-    background: rgb(11 13 18 / 0.985);
-    backdrop-filter: blur(16px) saturate(150%);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
-    border-bottom: 1px solid var(--border);
+    background: rgb(10 11 15 / 0.9);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid var(--border-2);
   }
   .tb {
     height: var(--topbar-h);
@@ -87,27 +87,27 @@
     padding: 0 max(6px, env(safe-area-inset-right)) 0 max(6px, env(safe-area-inset-left));
   }
   .brand { display: flex; align-items: center; gap: 10px; padding: 0 6px; color: var(--text); text-decoration: none !important; min-width: 0; }
-  .brand-text { font-weight: 600; font-size: 0.98rem; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .brand-text b { color: var(--accent); font-weight: 700; }
-  .tb-title { flex: 1; min-width: 0; display: grid; line-height: 1.15; padding-left: 2px; }
-  .tb-main { font-weight: 700; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tb-sub { font-size: 0.75rem; color: var(--text-3); white-space: nowrap; }
+  .brand-text { font-weight: 550; font-size: 0.98rem; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-text b { color: var(--accent); font-weight: 650; }
+  .tb-title { flex: 1; min-width: 0; display: grid; line-height: 1.2; padding-left: 2px; }
+  .tb-main { font-weight: 650; font-size: 0.96rem; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tb-sub { font-size: 0.75rem; color: var(--text-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .short { display: none; }
   .tb-actions { margin-left: auto; display: flex; align-items: center; gap: 2px; }
 
   .seg {
     display: flex; padding: 3px; gap: 2px; margin-right: 4px;
-    border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; background: rgb(255 255 255 / 0.04); border: 1px solid var(--border-2);
   }
   .seg button {
     display: inline-flex; align-items: center; gap: 6px;
-    height: 34px; padding: 0 12px;
+    height: 32px; padding: 0 12px;
     border: 0; border-radius: 9px; background: none;
-    color: var(--text-3); font-weight: 650; font-size: 0.85rem; cursor: pointer;
+    color: var(--text-3); font-weight: 600; font-size: 0.84rem; cursor: pointer;
     transition: background 0.15s, color 0.15s;
   }
   .seg button:hover { color: var(--text); }
-  .seg button.active { background: var(--surface-3); color: var(--accent); box-shadow: var(--shadow-sm); }
+  .seg button.active { background: var(--surface-3); color: var(--accent); box-shadow: var(--shadow-sm), inset 0 1px 0 rgb(255 255 255 / 0.05); }
 
   @media (max-width: 520px) {
     .long { display: none; }

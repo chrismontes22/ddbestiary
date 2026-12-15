@@ -19,6 +19,7 @@
     external: '<path d="M14 4h6v6M10 14 20 4M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
     grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
     'arrow-down': '<path d="M12 5v14M18 13l-6 6-6-6"/>',
+    'arrow-up': '<path d="M12 19V5M6 11l6-6 6 6"/>',
     'arrow-right': '<path d="M5 12h14M13 6l6 6-6 6"/>',
     expand: '<path d="m7 15 5 5 5-5M7 9l5-5 5 5"/>',
     collapse: '<path d="m7 20 5-5 5 5M7 4l5 5 5-5"/>',

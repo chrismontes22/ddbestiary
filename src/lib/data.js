@@ -47,16 +47,38 @@ export function setSummary(set) {
   ].filter(Boolean).join(' · ');
 }
 
-/** Enemy + boss name search across a dungeon. */
+// "45", "f45", "fl 45", "floor 45"
+const FLOOR_Q = /^(?:fl(?:oor)?|f)?\.?\s*(\d{1,3})$/;
+// "41-50", "41 to 50", "floors 41–50"
+const RANGE_Q = /^(?:fl(?:oors?)?|f)?\.?\s*(\d{1,3})\s*(?:-|–|—|to)\s*(\d{1,3})$/;
+
+/** Search a dungeon by floor ("45"), floor set ("41-50"), enemy name or boss name. */
 export function searchDungeon(data, query) {
-  const q = query.trim().toLowerCase();
-  if (q.length < 2) return [];
+  const q = query.trim().toLowerCase().replace(/\s+/g, ' ');
   const out = [];
-  for (const set of data.sets) {
-    for (const e of set.enemies) {
-      if (e.name.toLowerCase().includes(q)) out.push({ kind: 'enemy', set, enemy: e, floor: e.floors[0] ?? set.start });
+  if (!q) return out;
+
+  const f = FLOOR_Q.exec(q);
+  if (f) {
+    const n = +f[1];
+    if (n >= 1 && n <= data.maxFloor) out.push({ kind: 'floor', set: setFor(data, n), floor: n });
+  }
+  const r = RANGE_Q.exec(q);
+  if (r) {
+    const n = +r[1];
+    if (n >= 1 && n <= data.maxFloor) {
+      const set = setFor(data, n);
+      out.push({ kind: 'set', set, floor: set.start });
     }
-    if (set.boss?.name && set.boss.name.toLowerCase().includes(q)) out.push({ kind: 'boss', set, floor: set.end });
+  }
+
+  if (q.length >= 2) {
+    for (const set of data.sets) {
+      for (const e of set.enemies) {
+        if (e.name.toLowerCase().includes(q)) out.push({ kind: 'enemy', set, enemy: e, floor: e.floors[0] ?? set.start });
+      }
+      if (set.boss?.name && set.boss.name.toLowerCase().includes(q)) out.push({ kind: 'boss', set, floor: set.end });
+    }
   }
   return out.slice(0, 40);
 }

@@ -26,7 +26,7 @@
   .v { display: grid; justify-items: center; gap: 2px; }
   .v img { width: 22px; height: 26px; display: block; }
   .v-q { width: 22px; height: 26px; display: grid; place-items: center; color: var(--text-3); }
-  .v-label { font-size: 0.66rem; font-weight: 650; letter-spacing: 0.02em; line-height: 1.1; }
+  .v-label { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.1; }
   .v-vulnerable .v-label { color: var(--good); }
   .v-immune img { opacity: 0.55; }
   .v-immune .v-label { color: var(--text-3); text-decoration: line-through; text-decoration-color: rgb(252 165 165 / 0.7); }

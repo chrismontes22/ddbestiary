@@ -7,50 +7,82 @@
   import { wake } from '../lib/wakelock.svelte.js';
   import { JOB_GROUPS, JOB_NAMES } from '../lib/icons.js';
 
+  const densities = [
+    ['detailed', 'Detailed', 'Abilities and notes always open.'],
+    ['compact', 'Compact', 'Aggro, warnings, HP and weaknesses. Tap a card for abilities.'],
+  ];
+  const pictures = [
+    ['none', 'No pictures'],
+    ['small', 'Small'],
+    ['large', 'Large'],
+  ];
   const sizes = [['s', 'Small'], ['m', 'Normal'], ['l', 'Large'], ['xl', 'Huge']];
 </script>
+
+<!-- Little sketches of an enemy card, used as option previews -->
+{#snippet sketch(kind)}
+  <svg class="sketch" viewBox="0 0 48 32" aria-hidden="true">
+    <rect class="frame" x="0.75" y="0.75" width="46.5" height="30.5" rx="5" />
+    {#if kind === 'large'}
+      <path class="pic" d="M5.75.75h36.5a5 5 0 0 1 5 5V14H.75V5.75a5 5 0 0 1 5-5z" />
+      <rect class="ln strong" x="6" y="18" width="20" height="3" rx="1.5" />
+      <rect class="ln" x="6" y="24" width="30" height="2.5" rx="1.25" />
+    {:else if kind === 'small'}
+      <rect class="pic" x="5" y="5" width="12" height="9" rx="2" />
+      <rect class="ln strong" x="20" y="8" width="18" height="3" rx="1.5" />
+      <rect class="ln" x="5" y="19" width="34" height="2.5" rx="1.25" />
+      <rect class="ln" x="5" y="24" width="26" height="2.5" rx="1.25" />
+    {:else if kind === 'compact'}
+      <rect class="ln strong" x="6" y="7" width="22" height="3" rx="1.5" />
+      <rect class="ln" x="6" y="14" width="34" height="2.5" rx="1.25" />
+      <rect class="ln" x="6" y="19" width="28" height="2.5" rx="1.25" />
+    {:else}
+      <rect class="ln strong" x="6" y="5" width="22" height="3" rx="1.5" />
+      <rect class="ln" x="6" y="11" width="34" height="2.5" rx="1.25" />
+      <rect class="ln" x="6" y="15.5" width="30" height="2.5" rx="1.25" />
+      <rect class="ln" x="6" y="20" width="35" height="2.5" rx="1.25" />
+      <rect class="ln" x="6" y="24.5" width="24" height="2.5" rx="1.25" />
+    {/if}
+  </svg>
+{/snippet}
 
 <Sheet bind:open={ui.settings} title="Display options">
   <div class="opts">
     <fieldset>
       <legend>Layout</legend>
-      <div class="cards">
+      <div class="cards two">
         <button type="button" class="opt" class:active={settings.view === 'floor'} aria-pressed={settings.view === 'floor'} onclick={() => setView('floor')}>
           <span class="opt-icon"><Icon name="page" size={22} /></span>
           <span class="opt-title">One floor per page</span>
-          <span class="opt-desc">Big floor number, swipe or tap the arrows to change floor.</span>
+          <span class="opt-desc">Swipe or tap the arrows to change floor.</span>
         </button>
         <button type="button" class="opt" class:active={settings.view === 'all'} aria-pressed={settings.view === 'all'} onclick={() => setView('all')}>
           <span class="opt-icon"><Icon name="layers" size={22} /></span>
-          <span class="opt-title">All floors on one page</span>
-          <span class="opt-desc">Every floor in one scroll, split by floor dividers.</span>
+          <span class="opt-title">All floors</span>
+          <span class="opt-desc">All 10 floors of a set on one page. Just keep scrolling.</span>
         </button>
       </div>
     </fieldset>
 
     <fieldset>
       <legend>Enemy cards</legend>
-      <div class="cards">
-        <button type="button" class="opt" class:active={settings.density === 'compact'} aria-pressed={settings.density === 'compact'} onclick={() => (settings.density = 'compact')}>
-          <span class="opt-title">Compact</span>
-          <span class="opt-desc">Aggro, warnings, HP and weaknesses. Tap a card for abilities.</span>
-        </button>
-        <button type="button" class="opt" class:active={settings.density === 'detailed'} aria-pressed={settings.density === 'detailed'} onclick={() => (settings.density = 'detailed')}>
-          <span class="opt-title">Detailed</span>
-          <span class="opt-desc">Abilities, notes and picture always open.</span>
-        </button>
+      <div class="cards two">
+        {#each densities as [v, title, desc] (v)}
+          <button type="button" class="opt" class:active={settings.density === v} aria-pressed={settings.density === v} onclick={() => (settings.density = v)}>
+            {@render sketch(v)}
+            <span class="opt-title">{title}</span>
+            <span class="opt-desc">{desc}</span>
+          </button>
+        {/each}
       </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Show</legend>
-      <div class="toggles">
-      <Toggle bind:checked={settings.images} label="Enemy pictures" desc="Turn off to save mobile data and fit more on screen." />
-      <Toggle bind:checked={settings.summary} label="“At a glance” list" desc="A one-line-per-enemy list at the top of each floor page." />
-      <Toggle bind:checked={settings.swipe} label="Swipe to change floor" desc="Swipe left or right on a floor page." />
-      {#if wake.supported}
-        <Toggle bind:checked={settings.keepAwake} label="Keep screen on" desc="Stops your phone sleeping while the guide is open." />
-      {/if}
+      <div class="sub-legend" id="pictures-label">Pictures</div>
+      <div class="cards three" role="radiogroup" aria-labelledby="pictures-label">
+        {#each pictures as [v, title] (v)}
+          <button type="button" class="opt pic-opt" role="radio" aria-checked={settings.pictures === v} class:active={settings.pictures === v} onclick={() => (settings.pictures = v)}>
+            {@render sketch(v === 'none' ? 'compact' : v)}
+            <span class="opt-title">{title}</span>
+          </button>
+        {/each}
       </div>
     </fieldset>
 
@@ -65,6 +97,17 @@
         {/each}
       </select>
       <p class="hint">Adds the community's difficulty rating for your job to enemy cards and puts your job's boss tips first.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Show</legend>
+      <div class="toggles">
+        <Toggle bind:checked={settings.summary} label="“At a glance” table" desc="A one-line-per-enemy table at the top of every floor." />
+        <Toggle bind:checked={settings.swipe} label="Swipe to change floor" desc="Swipe left or right on a floor page." />
+        {#if wake.supported}
+          <Toggle bind:checked={settings.keepAwake} label="Keep screen on" desc="Stops your phone sleeping while the guide is open." />
+        {/if}
+      </div>
     </fieldset>
 
     <fieldset>
@@ -87,37 +130,51 @@
 </Sheet>
 
 <style>
-  .opts { display: grid; gap: 22px; }
+  .opts { display: grid; gap: 26px; }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-  legend { padding: 0; margin-bottom: 10px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  legend, .sub-legend { padding: 0; margin-bottom: 10px; font-size: 0.72rem; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-3); }
+  .sub-legend { margin: 14px 0 8px; letter-spacing: 0.06em; text-transform: none; font-size: 0.82rem; font-weight: 600; color: var(--text-2); }
+  .cards { display: grid; gap: 10px; }
+  .two { grid-template-columns: 1fr 1fr; }
+  .three { grid-template-columns: repeat(3, 1fr); }
   .opt {
     display: grid; align-content: start; gap: 4px;
     padding: 12px; text-align: left;
     border-radius: var(--radius-sm);
-    border: 1.5px solid var(--border);
+    border: 1px solid var(--border-2);
     background: var(--surface);
     cursor: pointer;
-    transition: border-color 0.15s, background 0.15s;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
   }
-  .opt:hover { border-color: var(--border-2); }
-  .opt.active { border-color: var(--accent); background: var(--accent-soft); }
+  .opt:hover { border-color: var(--border-3); }
+  .opt.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
   .opt-icon { color: var(--text-3); margin-bottom: 2px; }
   .opt.active .opt-icon, .opt.active .opt-title { color: var(--accent); }
-  .opt-title { font-weight: 700; font-size: 0.92rem; }
+  .opt-title { font-weight: 600; font-size: 0.92rem; letter-spacing: -0.01em; }
   .opt-desc { font-size: 0.78rem; color: var(--text-3); line-height: 1.4; }
-  .toggles { padding: 0 14px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); }
+  .pic-opt { justify-items: center; text-align: center; padding: 12px 6px 10px; }
+
+  .sketch { width: 48px; height: 32px; margin-bottom: 4px; display: block; }
+  .sketch .frame { fill: var(--surface-2); stroke: var(--border-3); stroke-width: 1.5; }
+  .sketch .pic { fill: color-mix(in srgb, var(--text-3) 55%, transparent); }
+  .sketch .ln { fill: var(--border-3); }
+  .sketch .ln.strong { fill: var(--text-3); }
+  .opt.active .sketch .frame { stroke: var(--accent-line); }
+  .opt.active .sketch .pic { fill: rgb(232 195 107 / 0.55); }
+  .opt.active .sketch .ln.strong { fill: var(--accent); }
+
+  .toggles { padding: 0 14px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border-2); }
   select { width: 100%; }
   .hint { margin-top: 8px; font-size: 0.8rem; color: var(--text-3); line-height: 1.45; }
   .sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .sizes button {
     display: grid; justify-items: center; gap: 2px;
     padding: 8px 0; border-radius: var(--radius-sm);
-    border: 1.5px solid var(--border); background: var(--surface); cursor: pointer;
+    border: 1px solid var(--border-2); background: var(--surface); cursor: pointer;
   }
-  .sizes button span { font-weight: 700; line-height: 1.2; }
+  .sizes button span { font-weight: 650; line-height: 1.2; }
   .sizes button small { font-size: 0.7rem; color: var(--text-3); }
-  .sizes button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-  .foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border); }
+  .sizes button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--border); }
   .foot .btn { padding-left: 10px; padding-right: 10px; }
 </style>

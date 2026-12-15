@@ -10,13 +10,14 @@
   const job = $derived(settings.job);
   const mine = $derived(job && boss?.jobs?.[job]);
   const others = $derived(Object.entries(boss?.jobs ?? {}).filter(([j]) => j !== job));
+  const img = $derived(settings.pictures !== 'none' ? boss?.image : null);
 </script>
 
 {#if boss}
   <article class="boss" class:final={!boss.name}>
-    <div class="boss-hero">
-      {#if settings.images && boss.image}
-        <img src={boss.image.src} alt={boss.name ?? 'Final floor'} width={boss.image.w} height={boss.image.h} loading="lazy" decoding="async" />
+    <div class="boss-hero" class:has-img={img} class:small={settings.pictures === 'small'}>
+      {#if img}
+        <img src={img.src} alt={boss.name ?? 'Final floor'} width={img.w} height={img.h} loading="lazy" decoding="async" />
       {/if}
       <div class="boss-title">
         <span class="b-eyebrow"><Icon name="skull" size={15} /> {boss.name ? 'Boss' : 'Final floor'} · Floor {floor}</span>
@@ -27,11 +28,11 @@
     <div class="boss-body">
       {#if boss.name}
         <div class="b-stats">
-          <span class="chip"><b>HP</b> {fmtNum(boss.hp)}</span>
+          <span class="chip">HP <b>{fmtNum(boss.hp)}</b></span>
           <span class="chip">
-            <b>Auto-attack</b>
+            Auto-attack
             {#if boss.aaType && icons.damage[boss.aaType]}<img src={icons.damage[boss.aaType]} alt="{boss.aaType} damage" width="14" height="14" />{/if}
-            {fmtNum(boss.aa)}
+            <b>{fmtNum(boss.aa)}</b>
           </span>
         </div>
       {/if}
@@ -91,50 +92,51 @@
 <style>
   .boss {
     border-radius: calc(var(--radius) + 2px);
-    border: 1px solid rgb(248 113 113 / 0.35);
-    background: linear-gradient(180deg, rgb(248 113 113 / 0.07), var(--surface) 240px);
+    border: 1px solid var(--boss-line);
+    background: linear-gradient(180deg, rgb(248 113 113 / 0.07), var(--surface) 220px);
     overflow: hidden;
-    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2), 0 18px 40px rgb(0 0 0 / 0.3);
+    box-shadow: var(--shadow-card);
   }
-  .boss.final { border-color: var(--accent-line); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 240px); }
-  .boss-hero { position: relative; background: #000; }
+  .boss.final { border-color: var(--accent-line); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 220px); }
+  .boss-hero { position: relative; }
+  .boss-hero.has-img { background: #000; }
   .boss-hero img { display: block; width: 100%; height: auto; max-height: 320px; object-fit: cover; object-position: 50% 35%; opacity: 0.92; }
-  .boss-title {
-    position: relative;
-    padding: 14px 16px 12px;
-    background: linear-gradient(180deg, transparent, rgb(10 12 17 / 0.9) 40%, var(--surface));
+  .boss-hero.small img { max-height: 150px; }
+  .boss-title { position: relative; padding: 18px 18px 10px; }
+  .has-img .boss-title {
     margin-top: -64px;
+    padding-top: 24px;
+    background: linear-gradient(180deg, transparent, rgb(12 13 17 / 0.9) 45%, var(--surface));
   }
-  .boss-hero:not(:has(img)) .boss-title { margin-top: 0; background: none; }
   .b-eyebrow {
     display: inline-flex; align-items: center; gap: 6px;
-    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    font-size: 0.72rem; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase;
     color: var(--boss);
   }
   .final .b-eyebrow { color: var(--accent); }
-  .boss-title h2 { margin-top: 4px; font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; letter-spacing: 0.01em; }
-  .boss-body { display: grid; gap: 18px; padding: 6px 16px 18px; }
+  .boss-title h2 { margin-top: 4px; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; }
+  .boss-body { display: grid; gap: 18px; padding: 6px 18px 20px; }
   .b-stats { display: flex; flex-wrap: wrap; gap: 8px; }
   .b-stats img { width: 14px; height: 14px; }
   .b-h {
     display: flex; align-items: center; gap: 6px;
-    font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    font-size: 0.72rem; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase;
     color: var(--text-3); margin-bottom: 8px;
   }
   .b-mine { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--accent-soft); border: 1px solid var(--accent-line); }
   .b-mine .b-h { color: var(--accent); }
   .b-times { margin-top: 8px; font-size: 0.88rem; color: var(--text-2); }
   .b-times ul { margin: 4px 0 0; padding-left: 1.2em; }
-  .b-sub { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+  .b-sub { font-size: 0.7rem; font-weight: 650; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); }
   .jobs { display: grid; gap: 12px; }
   .job { padding-top: 10px; border-top: 1px solid var(--border); }
   .job:first-child { border-top: 0; padding-top: 0; }
-  .job-name { font-weight: 800; color: var(--accent); margin-bottom: 2px; }
+  .job-name { font-weight: 700; color: var(--accent); margin-bottom: 2px; }
   .job-name span { font-weight: 500; color: var(--text-3); font-size: 0.85rem; margin-left: 4px; }
   .b-none { color: var(--text-3); font-size: 0.88rem; }
   @media (min-width: 640px) {
     .boss-body { padding: 6px 22px 22px; }
-    .boss-title { padding: 16px 22px 12px; }
-    .boss-title h2 { font-size: 2rem; }
+    .boss-title { padding-left: 22px; padding-right: 22px; }
+    .boss-title h2 { font-size: 2.1rem; }
   }
 </style>

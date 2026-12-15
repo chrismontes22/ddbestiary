@@ -10,3 +10,12 @@ export const dungeonByKey = (key) => DUNGEONS.find((d) => d.key === key);
 
 /** [1, 11, 21, …] */
 export const setStarts = (maxFloor) => Array.from({ length: maxFloor / 10 }, (_, i) => i * 10 + 1);
+
+/** 54 → 51 */
+export const setStartFor = (floor) => Math.floor((floor - 1) / 10) * 10 + 1;
+
+/** The "all floors" page of a floor set: '/potd/51-60', or '/potd/51-60?f=54' to land on floor 54. */
+export function setHref(key, floor) {
+  const s = setStartFor(floor);
+  return '/' + key + '/' + s + '-' + (s + 9) + (floor !== s ? '?f=' + floor : '');
+}
