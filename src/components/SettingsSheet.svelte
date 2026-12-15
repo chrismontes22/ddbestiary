@@ -50,6 +50,17 @@
 <Sheet bind:open={ui.settings} title="Display options" swipeClose>
   <div class="opts">
     <fieldset>
+      <legend>Appearance</legend>
+      <div class="themes" role="radiogroup" aria-label="Theme">
+        {#each themes as [v, label, icon] (v)}
+          <button type="button" role="radio" aria-checked={settings.theme === v} class:active={settings.theme === v} onclick={() => (settings.theme = v)}>
+            <Icon name={icon} size={18} /> {label}
+          </button>
+        {/each}
+      </div>
+    </fieldset>
+
+    <fieldset>
       <legend>Layout</legend>
       <div class="cards two">
         <button type="button" class="opt" class:active={settings.view === 'floor'} aria-pressed={settings.view === 'floor'} onclick={() => setView('floor')}>
@@ -112,15 +123,7 @@
     </fieldset>
 
     <fieldset>
-      <legend>Appearance</legend>
-      <div class="themes" role="radiogroup" aria-label="Theme">
-        {#each themes as [v, label, icon] (v)}
-          <button type="button" role="radio" aria-checked={settings.theme === v} class:active={settings.theme === v} onclick={() => (settings.theme = v)}>
-            <Icon name={icon} size={18} /> {label}
-          </button>
-        {/each}
-      </div>
-      <div class="sub-legend">Text size</div>
+      <legend>Text size</legend>
       <div class="sizes" role="radiogroup" aria-label="Text size">
         {#each sizes as [v, label] (v)}
           <button type="button" role="radio" aria-checked={settings.textSize === v} class:active={settings.textSize === v} onclick={() => (settings.textSize = v)}>
