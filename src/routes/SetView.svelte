@@ -34,7 +34,7 @@
       }
       if (visible.size) setCurrent(Math.min(...visible));
     },
-    { rootMargin: '-120px 0px -55% 0px' },
+    { rootMargin: '-70px 0px -55% 0px' },
   );
   $effect(() => () => io.disconnect());
 
@@ -149,8 +149,6 @@
 </div>
 
 <style>
-  .set-view { --jump-offset: calc(var(--sticky-top) + var(--divider-h) + 10px); }
-
   .set-head { display: grid; gap: 12px; margin-bottom: 18px; }
   h1 { font-size: 2.3rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; color: var(--text-2); }
   .num { color: var(--text); font-variant-numeric: tabular-nums; }
@@ -160,16 +158,14 @@
 
   .floor-section { scroll-margin-top: var(--sticky-top); display: grid; gap: 16px; padding-bottom: 30px; }
   .floor-section + .floor-section { margin-top: 14px; }
-  /* Full-width band that marks where each floor starts (and stays pinned while you read it) */
+  /* Full-width band that marks where each floor starts */
   .floor-divider {
-    position: sticky; top: var(--sticky-top); z-index: 10;
     height: var(--divider-h);
     display: flex; align-items: center; gap: 12px;
     margin: 0 -14px; padding: 0 14px;
     background: var(--surface-2);
     border-top: 3px solid var(--accent-fill);
     border-bottom: 1px solid var(--border-3);
-    box-shadow: 0 10px 20px -14px rgb(0 0 0 / 0.55);
   }
   .floor-divider.boss { border-top-color: var(--boss); }
   .fd-title { display: flex; align-items: center; gap: 10px; white-space: nowrap; }

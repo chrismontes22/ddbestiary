@@ -8,7 +8,7 @@
   import { navigate, route, queryFloor } from '../lib/router.svelte.js';
   import { setFor } from '../lib/data.js';
   import { setHref } from '../lib/dungeons.js';
-  import { ui } from '../lib/ui.svelte.js';
+  import { ui, here } from '../lib/ui.svelte.js';
 
   /**
    * Shared frame for both layouts: desktop sidebar + bottom floor bar + floor picker.
@@ -20,6 +20,10 @@
   let scroller = $state();
   let visibleFloor = $state(untrack(() => queryFloor() || start));
   const current = $derived(mode === 'floor' ? floor : Math.max(set.start, Math.min(set.end, visibleFloor)));
+  $effect(() => {
+    here.floor = current;
+  });
+  $effect(() => () => (here.floor = 0));
 
   function go(n) {
     if (n < 1 || n > data.maxFloor) return;

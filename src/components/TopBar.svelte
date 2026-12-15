@@ -1,15 +1,21 @@
 <script>
   import Icon from './Icon.svelte';
   import Logo from './Logo.svelte';
-  import { ui } from '../lib/ui.svelte.js';
+  import { ui, here } from '../lib/ui.svelte.js';
   import { settings, setView } from '../lib/settings.svelte.js';
   import { setStartFor } from '../lib/dungeons.js';
 
+  /**
+   * One bar for everything. On floor pages it shows the floor you're on (following your scroll in
+   * "All floors"). Layout and theme switches only appear on wide screens; on phones they live in
+   * Display options.
+   */
   let { r } = $props();
 
   const layoutRoute = $derived(r.name === 'floor' || r.name === 'set');
-  const inDungeon = $derived(layoutRoute || r.name === 'dungeon');
-  const setStart = $derived(r.name === 'set' ? r.start : r.name === 'floor' ? setStartFor(r.floor) : 1);
+  const floor = $derived(r.name === 'floor' ? r.floor : r.name === 'set' ? Math.max(r.start, Math.min(r.end, here.floor || r.start)) : 0);
+  const setStart = $derived(layoutRoute ? setStartFor(floor) : 1);
+  const isBoss = $derived(layoutRoute && floor % 10 === 0);
   const backHref = $derived(layoutRoute ? '/' + r.dungeon.key : '/');
 </script>
 
@@ -21,26 +27,32 @@
         <span class="brand-text">Deep Dungeon <b>Floor Guide</b></span>
       </a>
     {:else}
-      <a class="icon-btn" href={backHref} aria-label={layoutRoute ? 'Back to floor sets' : 'Home'}>
+      <a class="icon-btn back" href={backHref} aria-label={layoutRoute ? 'Back to floor sets' : 'Home'}>
         <Icon name="chevron-left" size={22} />
       </a>
-      <div class="tb-title">
-        {#if inDungeon}
-          <span class="tb-main"><span class="long">{r.dungeon.name}</span><span class="short">{r.dungeon.short}</span></span>
-          {#if layoutRoute}
-            <span class="tb-sub">Floors {setStart}–{setStart + 9}</span>
-          {:else}
+      {#if layoutRoute}
+        <div class="tb-floor" aria-live="polite">
+          <span class="tb-floor-main" class:boss={isBoss}>
+            <span class="tb-word">{isBoss ? 'Boss' : 'Floor'}</span>
+            <span class="tb-num">{floor}</span>
+          </span>
+          <span class="tb-sub"><span class="long">{r.dungeon.name}</span><span class="short">{r.dungeon.short}</span> · Floors {setStart}–{setStart + 9}</span>
+        </div>
+      {:else}
+        <div class="tb-title">
+          {#if r.dungeon}
+            <span class="tb-main"><span class="long">{r.dungeon.name}</span><span class="short">{r.dungeon.short}</span></span>
             <span class="tb-sub">Floors 1–{r.dungeon.maxFloor}</span>
+          {:else}
+            <span class="tb-main">Deep Dungeon Floor Guide</span>
           {/if}
-        {:else}
-          <span class="tb-main">Deep Dungeon Floor Guide</span>
-        {/if}
-      </div>
+        </div>
+      {/if}
     {/if}
 
     <div class="tb-actions">
       {#if layoutRoute}
-        <div class="seg" role="group" aria-label="Layout">
+        <div class="seg wide-only" role="group" aria-label="Layout">
           <button type="button" class:active={settings.view === 'floor'} aria-pressed={settings.view === 'floor'} onclick={() => setView('floor')} title="One floor per page">
             <Icon name="page" size={17} /><span>Floor</span>
           </button>
@@ -51,16 +63,16 @@
       {/if}
       <button
         type="button"
-        class="icon-btn"
+        class="icon-btn wide-only"
         aria-label={settings.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
         title={settings.theme === 'light' ? 'Dark mode' : 'Light mode'}
         onclick={() => (settings.theme = settings.theme === 'light' ? 'dark' : 'light')}>
         <Icon name={settings.theme === 'light' ? 'moon' : 'sun'} />
       </button>
-      <button type="button" class="icon-btn hide-xs" aria-label="Icon legend" title="Icon legend" onclick={() => (ui.legend = true)}>
+      <button type="button" class="icon-btn wide-only" aria-label="Icon legend" title="Icon legend" onclick={() => (ui.legend = true)}>
         <Icon name="help" />
       </button>
-      <button type="button" class="icon-btn" aria-label="Display options" title="Display options" onclick={() => (ui.settings = true)}>
+      <button type="button" class="icon-btn opts" aria-label="Display options" title="Display options" onclick={() => (ui.settings = true)}>
         <Icon name="sliders" />
       </button>
     </div>
@@ -71,24 +83,31 @@
   .topbar {
     position: sticky; top: 0; z-index: 40;
     padding-top: var(--safe-top);
-    background: rgb(var(--bg-rgb) / 0.9);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-    border-bottom: 1px solid var(--border-2);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-3);
+    box-shadow: 0 6px 18px -14px rgb(0 0 0 / 0.6);
   }
   .tb {
     height: var(--topbar-h);
     display: flex; align-items: center; gap: 4px;
-    padding: 0 max(6px, env(safe-area-inset-right)) 0 max(6px, env(safe-area-inset-left));
+    padding: 0 max(6px, env(safe-area-inset-right)) 0 max(4px, env(safe-area-inset-left));
   }
-  .brand { display: flex; align-items: center; gap: 10px; padding: 0 6px; color: var(--text); text-decoration: none !important; min-width: 0; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; color: var(--text); text-decoration: none !important; min-width: 0; }
   .brand-text { font-weight: 550; font-size: 0.98rem; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brand-text b { color: var(--accent); font-weight: 650; }
-  .tb-title { flex: 1; min-width: 0; display: grid; line-height: 1.2; padding-left: 2px; }
+
+  .tb-title, .tb-floor { flex: 1; min-width: 0; display: grid; line-height: 1.2; padding-left: 2px; }
   .tb-main { font-weight: 650; font-size: 0.96rem; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tb-sub { font-size: 0.75rem; color: var(--text-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tb-sub { font-size: 0.75rem; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+
+  .tb-floor-main { display: flex; align-items: baseline; gap: 7px; line-height: 1.1; }
+  .tb-word { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+  .tb-num { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .boss .tb-word, .boss .tb-num { color: var(--boss); }
+
   .short { display: none; }
   .tb-actions { margin-left: auto; display: flex; align-items: center; gap: 2px; }
+  .opts { color: var(--text); }
 
   .seg {
     display: flex; padding: 3px; gap: 2px; margin-right: 4px;
@@ -104,14 +123,15 @@
   .seg button:hover { color: var(--text); }
   .seg button.active { background: var(--surface-3); color: var(--accent); box-shadow: var(--shadow-sm), inset 0 1px 0 rgb(var(--ink) / 0.05); }
 
+  /* Phones: just back · floor · options. Layout, theme and legend are in Display options. */
+  @media (max-width: 719px) {
+    .wide-only { display: none; }
+  }
   @media (max-width: 520px) {
     .long { display: none; }
     .short { display: inline; }
-    .hide-xs { display: none; }
-    .seg button { padding: 0 9px; }
   }
   @media (max-width: 400px) {
-    .seg button span { display: none; }
     .brand-text { font-size: 0.9rem; }
   }
 </style>

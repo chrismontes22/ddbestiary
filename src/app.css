@@ -58,9 +58,9 @@
   --radius-sm: 12px;
   --radius-xs: 8px;
 
-  --topbar-h: 56px;
-  --floorbar-h: 68px;
-  --divider-h: 56px; /* sticky floor divider in the "All floors" layout */
+  --topbar-h: 58px;
+  --floorbar-h: 50px;
+  --divider-h: 52px; /* floor divider band in the "All floors" layout */
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --sticky-top: calc(var(--topbar-h) + var(--safe-top));
@@ -183,7 +183,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
   margin: 0 auto;
   padding: 20px 14px calc(40px + var(--safe-bottom));
 }
-.page.has-floorbar { padding-bottom: calc(var(--floorbar-h) + var(--safe-bottom) + 32px); }
+.page.has-floorbar { padding-bottom: calc(var(--floorbar-h) + var(--safe-bottom) + 28px); }
 @media (min-width: 640px) { .page { padding-left: 24px; padding-right: 24px; } }
 
 .eyebrow {
