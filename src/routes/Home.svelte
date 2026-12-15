@@ -1,6 +1,5 @@
 <script>
   import Icon from '../components/Icon.svelte';
-  import Logo from '../components/Logo.svelte';
   import SearchBox from '../components/SearchBox.svelte';
   import { loadDungeon } from '../lib/data.js';
   import { DUNGEONS, dungeonByKey, setStarts } from '../lib/dungeons.js';
@@ -23,7 +22,7 @@
 
 <div class="page home">
   <section class="hero">
-    <Logo size={58} />
+    <div class="ff14">FF14</div>
     <h1>Deep Dungeon <span>Floor Guide</span></h1>
     <p class="lede">Every enemy, floor by floor: aggro type, dangerous abilities and what they're weak to, readable at a glance on your phone in the middle of a run.</p>
 
@@ -107,6 +106,7 @@
 
 <style>
   .hero { display: grid; justify-items: center; text-align: center; gap: 16px; padding: 30px 4px 6px; }
+  .ff14 { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.14em; color: var(--accent); line-height: 1; }
   h1 { font-size: clamp(2.2rem, 9vw, 3.4rem); font-weight: 750; letter-spacing: -0.045em; line-height: 1; }
   h1 span { display: block; color: var(--accent); }
   .lede { max-width: 32rem; color: var(--text-2); font-size: 1.02rem; line-height: 1.55; }
